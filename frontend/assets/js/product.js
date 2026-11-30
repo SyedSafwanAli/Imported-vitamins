@@ -102,7 +102,6 @@
   if (md) md.content = full + ' price in Pakistan: ' + rs(cur().price) + '. Supplement Facts, directions, ingredients and expiry. Cash on Delivery, free delivery.';
 
   var o0 = off(cur().price, cur().was);
-  var waMsg = function () { return encodeURIComponent('Assalam o Alaikum, I want to order: ' + full + (sel ? ' (' + sel.label + ')' : '') + ', ' + rs(cur().price)); };
 
   document.getElementById('pdp-root').innerHTML =
     '<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="shop.html?cat=' + cat + '">' + esc(C[cat] || 'Shop') + '</a> / <span>' + esc(name) + '</span></nav></div>' +
@@ -127,8 +126,6 @@
         varsHTML() +
         '<div class="pd-buy"><div class="pd-qty"><button type="button" data-q="-1" aria-label="Decrease quantity">−</button><input id="qty" value="1" inputmode="numeric" aria-label="Quantity"><button type="button" data-q="1" aria-label="Increase quantity">+</button></div>' +
           '<button class="pd-btn pd-btn-main" id="add">' + ico('cart') + 'Add to cart</button></div>' +
-        '<div class="pd-buy2"><button class="pd-btn pd-btn-line" id="buynow">' + ico('cash') + 'Buy now · Cash on Delivery</button>' +
-          '<a class="pd-btn pd-btn-wa" id="wa" href="https://wa.me/' + ivWA + '?text=' + waMsg() + '" target="_blank" rel="noopener">' + ico('wa') + 'Order on WhatsApp</a></div>' +
         '<ul class="pd-trust">' +
           '<li><img src="assets/img/icons3d/trust-cod.webp" alt="" width="40" height="40"><span><b>Cash on Delivery</b><small>Pay when it arrives</small></span></li>' +
           '<li><img src="assets/img/icons3d/trust-delivery.webp" alt="" width="40" height="40"><span><b>Free delivery</b><small>2–4 working days</small></span></li>' +
@@ -213,8 +210,7 @@
     document.getElementById('st-sub').textContent = sel ? varName(sel).t : 'Cash on Delivery';
     var se = document.getElementById('spec-exp'); if (se) se.textContent = expiryText();
     var tag = document.getElementById('pd-tag'); if (tag) { tag.textContent = 'Sale ' + o + '%'; tag.hidden = !o; }
-    ['add', 'add2', 'buynow'].forEach(function (id) { var b = document.getElementById(id); b.disabled = !c.stock; });
-    document.getElementById('wa').href = 'https://wa.me/' + ivWA + '?text=' + waMsg();
+    ['add', 'add2'].forEach(function (id) { var b = document.getElementById(id); if (b) b.disabled = !c.stock; });
     document.querySelectorAll('.pd-var').forEach(function (l) { l.classList.toggle('on', l.querySelector('input').checked); });
   }
   refresh();
@@ -223,11 +219,10 @@
     if (e.target.name === 'var') { sel = vars.find(function (v) { return v.id === +e.target.value; }) || sel; refresh(); }
   });
   document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-q],[data-img],#add,#add2,#buynow'); if (!t) return;
+    var t = e.target.closest('[data-q],[data-img],#add,#add2'); if (!t) return;
     if (t.dataset.q) { document.getElementById('qty').value = Math.max(1, Math.min(20, qty() + +t.dataset.q)); }
     else if (t.dataset.img) { document.getElementById('main-img').src = t.dataset.img; document.querySelectorAll('.pd-thumbs button').forEach(function (b) { b.classList.toggle('on', b === t); }); }
     else if (t.id === 'add' || t.id === 'add2') { ivCart.add(p.id, t.id === 'add' ? qty() : 1, sel && sel.id); ivToast('Added to cart'); ivOpenCart(); }
-    else if (t.id === 'buynow') { ivCart.add(p.id, qty(), sel && sel.id); location.href = 'checkout.html'; }
   });
 
   /* sticky offsets follow the real header height */
