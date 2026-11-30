@@ -1,0 +1,17 @@
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+.env
+tmp-*/
+tmp-*.jpg
+
+# raw sources and work caches (not needed for the site; kept locally)
+Reel/
+screenshots/
+data/held-reels/
+data/removed-reels/
+data/bundle-cutouts*/
+data/old-site/pages/
+data/*.bak.json
+data/old-site/*.bak.json

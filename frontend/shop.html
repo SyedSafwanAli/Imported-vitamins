@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shop all supplements | Imported Vitamins</title>
+<meta name="description" content="Browse Nature's Bounty vitamins and supplements with prices, strength, quantity and expiry. Free delivery and Cash on Delivery across Pakistan.">
+<meta name="theme-color" content="#2f5b23">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<script src="assets/js/loader.js"></script><link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="shop">
+<div id="site-header"></div>
+<main class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span id="crumb">All products</span></nav>
+  <div class="shop-top"><h1 id="title">All products</h1><span class="product-count" id="count"></span></div>
+  <div class="shop-bar">
+    <button class="sb-btn" id="open-filters" type="button" aria-controls="filter-drawer" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filter<span class="sb-badge" id="filter-badge" hidden>0</span></button>
+    <label class="sb-toggle"><input type="checkbox" id="instock" checked><span></span>In stock only</label>
+    <div class="sb-active" id="active-chips"></div>
+    <label class="sb-sort"><span>Sort</span><select id="sort"><option value="pop">Recommended</option><option value="off">Biggest discount</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="az">Name A–Z</option></select></label>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+<div class="fd-scrim" id="fd-scrim" hidden></div>
+<aside class="fd" id="filter-drawer" role="dialog" aria-modal="true" aria-labelledby="fd-title" inert>
+  <div class="fd-head"><div><h2 id="fd-title">Filter</h2><p class="fd-sub" id="fd-sub"></p></div><button class="fd-x" type="button" data-fd-close aria-label="Close filters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="fd-body" id="fd-body"></div>
+  <div class="fd-foot"><button class="fd-clear" type="button" id="fd-clear">Clear all</button><button class="fd-apply" type="button" data-fd-close id="fd-apply">Show products</button></div>
+</aside>
+<div id="site-footer"></div>
+<script src="assets/js/products.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+(function(){
+  var P=IV_PRODUCTS,C=IV_CATS,qs=new URLSearchParams(location.search),esc=ivEsc;
+  var order=['bundles','special-discounts','heart-health','bone-joint-health','immune-antioxidant-support','beauty-support','hair-care','womens-health','mens-health','prenatal-health','energy-support','sleep-support','brain-health','mood-stress-support','eye-health','digestive-health','cholesterol-support','weight-management','general-wellness','urinary-tract-health'];
+  var label=function(s){return s==='special-discounts'?'Offers':C[s]};
+  var off=function(p){return p.was?Math.round((1-p.price/p.was)*100):0};
+  var DISC=[['60',60,101,'60% and above'],['40',40,60,'40% – 59%'],['20',20,40,'20% – 39%'],['10',10,20,'10% – 19%']];
+  var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var MI={January:1,February:2,March:3,April:4,May:5,June:6,July:7,August:8,September:9,October:10,November:11,December:12};
+  var exps=function(p){var o=[];if(/^\d{1,2}\/\d{4}$/.test(p.expiry||''))o.push(+p.expiry.split('/')[0]+'/'+p.expiry.split('/')[1]);(p.vars||[]).forEach(function(v){var m=/([A-Za-z]+)\s+(\d{4})/.exec(v.label);if(m&&MI[m[1]]){var k=MI[m[1]]+'/'+m[2];if(o.indexOf(k)<0)o.push(k);}});return o};
+  var expLabel=function(e){var m=/^(\d{1,2})\/(\d{4})$/.exec(e||'');return m?MONTHS[+m[1]-1]+' '+m[2]:null};
+  // state: one quick category (chips/URL) + multi-select drawer filters
+  var st={cat:qs.get('cat')||'',q:(qs.get('q')||'').trim().toLowerCase(),disc:[],exp:[],cats:[]};
+  var q=document.getElementById('q'); if(q) q.value=qs.get('q')||'';
+
+  function matches(p,o){o=o||{};
+    if(st.cat&&p.cats.indexOf(st.cat)<0)return false;
+    if(document.getElementById('instock').checked&&!p.stock)return false;
+    if(st.q&&(p.name+' '+(p.title||'')+' '+p.brand+' '+p.cats.join(' ')).toLowerCase().indexOf(st.q)<0)return false;
+    if(!o.noDisc&&st.disc.length&&!st.disc.some(function(k){var d=DISC.filter(function(x){return x[0]===k})[0];return off(p)>=d[1]&&off(p)<d[2]}))return false;
+    if(!o.noExp&&st.exp.length&&!exps(p).some(function(e){return st.exp.indexOf(e)>-1}))return false;
+    if(!o.noCats&&st.cats.length&&!st.cats.some(function(c){return p.cats.indexOf(c)>-1}))return false;
+    return true;}
+
+  function chips(){
+    var fb=document.getElementById('filters'); if(!fb) return;
+    fb.innerHTML='<button class="fchip'+(st.cat?'':' on')+'" data-cat="">All</button>'+order.filter(function(s){return C[s]}).map(function(s){return '<button class="fchip'+(st.cat===s?' on':'')+'" data-cat="'+s+'">'+esc(label(s))+'</button>'}).join('');
+  }
+  var ICONS=['beauty-support','bone-joint-health','brain-health','cholesterol-support','digestive-health','energy-support','eye-health','general-wellness','hair-care','heart-health','immune-antioxidant-support','mens-health','mood-stress-support','prenatal-health','sleep-support','urinary-tract-health','weight-management','womens-health'];
+  var SHORT=function(e){var m=/^(\d{1,2})\/(\d{4})$/.exec(e);return m?MONTHS[+m[1]-1].slice(0,3)+' '+m[2]:e};
+  function group(title,key,items,kind){ // items: [value,label,count]
+    var on=st[key].length;
+    return '<details class="fd-group fd-'+kind+'" open><summary><span>'+title+'</span>'+(on?'<em>'+on+' selected</em>':'')+'<svg class="fd-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="fd-items">'+items.map(function(it){
+      var id='f-'+key+'-'+String(it[0]).replace(/[^a-z0-9]/gi,'');
+      var inner=kind==='disc'?'<b>'+esc(it[0])+'%'+(it[0]==='60'?'+':'')+'</b><small>'+esc(it[0]==='60'?'and above':it[1].replace(/^\d+% – /,'up to '))+'</small><span class="fd-n">'+it[2]+'</span>'
+        :kind==='exp'?'<b>'+esc(SHORT(it[0]))+'</b><span class="fd-n">'+it[2]+'</span>'
+        :'<span class="fd-ic">'+(ICONS.indexOf(it[0])>-1?'<img src="assets/img/cat-icons/'+it[0]+'.webp" alt="" width="34" height="34" loading="lazy">':ivIco(ivCatIcon(it[0])))+'</span><b>'+esc(it[1])+'</b><span class="fd-n">'+it[2]+'</span>';
+      return '<label class="fd-opt'+(it[2]?'':' is-zero')+'" for="'+id+'"><input type="checkbox" id="'+id+'" data-k="'+key+'" value="'+esc(it[0])+'"'+(st[key].indexOf(it[0])>-1?' checked':'')+(it[2]||st[key].indexOf(it[0])>-1?'':' disabled')+'><span class="fd-t">'+inner+'<i class="fd-tick" aria-hidden="true"></i></span></label>';}).join('')+'</div></details>';
+  }
+  function drawer(){
+    var base=function(o){return P.filter(function(p){return matches(p,o)})};
+    var bd=base({noDisc:1}),be=base({noExp:1}),bc=base({noCats:1});
+    var disc=DISC.map(function(d){return [d[0],d[3],bd.filter(function(p){return off(p)>=d[1]&&off(p)<d[2]}).length]});
+    var ex={};P.forEach(function(p){exps(p).forEach(function(e){ex[e]=1})});
+    var expList=Object.keys(ex).sort(function(a,b){var x=a.split('/'),y=b.split('/');return (x[1]-y[1])||(x[0]-y[0])}).map(function(e){return [e,expLabel(e),be.filter(function(p){return exps(p).indexOf(e)>-1}).length]});
+    var cats=Object.keys(C).filter(function(c){return c!=='special-discounts'}).sort(function(a,b){return C[a].localeCompare(C[b])}).map(function(c){return [c,C[c],bc.filter(function(p){return p.cats.indexOf(c)>-1}).length]});
+    var open={};document.querySelectorAll('#fd-body details').forEach(function(d,i){open[i]=d.open});
+    document.getElementById('fd-body').innerHTML=group('Discount','disc',disc,'disc')+(expList.length?group('Expiry','exp',expList,'exp'):'')+group('Category','cats',cats,'cat');
+    document.querySelectorAll('#fd-body details').forEach(function(d,i){if(open[i]===false)d.open=false});
+  }
+  function render(){
+    var list=P.filter(function(p){return matches(p)});
+    var s=document.getElementById('sort').value;
+    if(s==='low')list.sort(function(a,b){return a.price-b.price});
+    if(s==='high')list.sort(function(a,b){return b.price-a.price});
+    if(s==='off')list.sort(function(a,b){return off(b)-off(a)});
+    if(s==='az')list.sort(function(a,b){return (a.title||a.name).localeCompare(b.title||b.name)});
+    var t=st.q?'Results for “'+(qs.get('q')||'')+'”':st.cat?label(st.cat):'All products';
+    document.getElementById('title').textContent=t; document.getElementById('crumb').textContent=t; document.title=t+' | Imported Vitamins';
+    document.getElementById('count').textContent=list.length+(list.length===1?' product':' products');
+    document.getElementById('fd-apply').textContent='Show '+list.length+' product'+(list.length===1?'':'s');var sub=document.getElementById('fd-sub');if(sub)sub.textContent=list.length+' product'+(list.length===1?'':'s')+' match';
+    var n=st.disc.length+st.exp.length+st.cats.length, b=document.getElementById('filter-badge'); b.hidden=!n; b.textContent=n;
+    var act=[].concat(st.disc.map(function(k){return ['disc',k,DISC.filter(function(d){return d[0]===k})[0][3]]}),st.exp.map(function(e){return ['exp',e,expLabel(e)]}),st.cats.map(function(c){return ['cats',c,C[c]]}));
+    document.getElementById('active-chips').innerHTML=act.map(function(a){return '<button class="sb-chip" type="button" data-rm-k="'+a[0]+'" data-rm-v="'+esc(a[1])+'">'+esc(a[2])+'<span aria-hidden="true">&times;</span></button>'}).join('')+(act.length>1?'<button class="sb-clear" type="button" id="clear-inline">Clear all</button>':'');
+    document.getElementById('grid').innerHTML=list.length?list.map(ivCard).join(''):'<div class="empty" style="grid-column:1/-1"><p>No products match these filters.</p><a class="btn btn-wa" href="https://wa.me/'+ivWA+'">Ask on WhatsApp</a></div>';
+    if(!document.getElementById('filter-drawer').inert) drawer();
+  }
+  // drawer open/close (accessible: inert background, focus returns)
+  var fd=document.getElementById('filter-drawer'),scrim=document.getElementById('fd-scrim'),opener=document.getElementById('open-filters');
+  function openFd(){drawer();fd.inert=false;scrim.hidden=false;document.body.classList.add('fd-open');opener.setAttribute('aria-expanded','true');setTimeout(function(){fd.querySelector('.fd-x').focus()},30);}
+  function closeFd(){fd.inert=true;scrim.hidden=true;document.body.classList.remove('fd-open');opener.setAttribute('aria-expanded','false');opener.focus();}
+  opener.onclick=openFd; scrim.onclick=closeFd;
+  fd.addEventListener('click',function(e){if(e.target.closest('[data-fd-close]'))closeFd();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!fd.inert)closeFd();});
+  fd.addEventListener('change',function(e){var i=e.target;if(!i.dataset.k)return;var a=st[i.dataset.k],x=a.indexOf(i.value);if(i.checked&&x<0)a.push(i.value);if(!i.checked&&x>-1)a.splice(x,1);render();});
+  function clearAll(){st.disc=[];st.exp=[];st.cats=[];render();}
+  document.getElementById('fd-clear').onclick=clearAll;
+  document.getElementById('active-chips').addEventListener('click',function(e){
+    if(e.target.closest('#clear-inline'))return clearAll();
+    var b=e.target.closest('[data-rm-k]');if(!b)return;var a=st[b.dataset.rmK];a.splice(a.indexOf(b.dataset.rmV),1);render();});
+  var fbox=document.getElementById('filters'); if(fbox) fbox.addEventListener('click',function(e){var b=e.target.closest('[data-cat]');if(!b)return;st.cat=b.dataset.cat;st.q='';
+    var u=new URL(location);u.search=st.cat?'?cat='+st.cat:'';history.replaceState(null,'',u);chips();render();});
+  document.getElementById('sort').onchange=render; document.getElementById('instock').onchange=render;
+  chips(); render();
+  var on=document.querySelector('.fchip.on'); if(on&&on.dataset.cat) on.scrollIntoView({inline:'center',block:'nearest'});
+})();
+</script>
+</body>
+</html>

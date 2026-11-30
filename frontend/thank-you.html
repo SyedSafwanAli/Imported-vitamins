@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Order received | Imported Vitamins</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2f5b23">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<script src="assets/js/loader.js"></script><link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="thanks">
+<div id="site-header"></div>
+<main class="wrap">
+  <div class="ty" id="ty"></div>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/products.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+(function(){
+  var o={};try{o=JSON.parse(sessionStorage.getItem('iv_last'))||{}}catch(e){}
+  var n=o.n||'IV000000', name=o.name?ivEsc(o.name.split(' ')[0]):'';
+  var msg=encodeURIComponent('Assalam o Alaikum, my order number is '+n+'.');
+  document.getElementById('ty').innerHTML='<div class="ok">'+ivIco('check')+'</div><h1>Thank you'+(name?', '+name:'')+'! Your order is placed.</h1>'+
+   '<span class="onum">Order no. '+ivEsc(n)+'</span>'+(o.total?'<p style="margin:10px 0 0">Amount to pay on delivery: <b>'+ivRs(o.total)+'</b></p>':'')+
+   '<ol><li><b>We confirm:</b> our team will call or WhatsApp you'+(o.phone?' on '+ivEsc(o.phone):'')+' to confirm the order.</li><li><b>We ship:</b> you receive the courier tracking number on WhatsApp or SMS.</li><li><b>You receive:</b> usually in 2–4 working days. Check the seal and expiry, then pay the rider.</li></ol>'+
+   '<div style="display:grid;gap:10px"><a class="btn btn-wa btn-lg" href="https://wa.me/'+ivWA+'?text='+msg+'" target="_blank" rel="noopener">'+ivIco('wa')+'Confirm faster on WhatsApp</a><a class="btn btn-ghost" href="shop.html">Continue shopping</a></div>';
+})();
+</script>
+</body>
+</html>

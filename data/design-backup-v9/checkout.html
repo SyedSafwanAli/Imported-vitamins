@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Checkout — Cash on Delivery | Imported Vitamins</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2f5b23">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/fonts.css">
+</head>
+<body data-page="checkout">
+<div id="site-header"></div>
+<main class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span>Checkout</span></nav>
+  <div class="co">
+    <form class="form" id="co-form" novalidate>
+      <h1>Checkout</h1>
+      <p class="note" style="margin:0 0 18px">Only 4 details. No account, no advance payment.</p>
+      <div class="fld"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required><span class="err">Please enter your name.</span></div>
+      <div class="fld"><label for="phone">Mobile number <small>(WhatsApp preferred)</small></label><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="03XX XXXXXXX" required><span class="hint">We will call or WhatsApp this number to confirm your order.</span><span class="err">Please enter a valid Pakistani mobile number, e.g. 0300 1234567.</span></div>
+      <div class="fld"><label for="city">City</label><input id="city" name="city" list="cities" autocomplete="address-level2" required><datalist id="cities"></datalist><span class="err">Please enter your city.</span></div>
+      <div class="fld"><label for="addr">Complete address</label><textarea id="addr" name="addr" rows="3" autocomplete="street-address" placeholder="House no., street, area, nearby landmark" required></textarea><span class="err">Please enter your full address.</span></div>
+      <details style="margin:-4px 0 14px"><summary class="note" style="cursor:pointer">+ Add a note or email (optional)</summary>
+        <div class="fld" style="margin-top:10px"><label for="email">Email <small>(optional, for order receipt)</small></label><input id="email" name="email" type="email" autocomplete="email"></div>
+        <div class="fld"><label for="note">Order note <small>(optional)</small></label><input id="note" name="note"></div>
+      </details>
+      <div class="pay"><span class="ib" id="pay-ico"></span><div><b>Cash on Delivery</b><small>Pay the rider in cash when the parcel arrives.</small></div></div>
+      <button class="btn btn-primary btn-lg btn-block" id="place" type="submit"></button>
+      <p class="secure" id="secure"></p>
+    </form>
+    <aside class="summary">
+      <h2>Order summary</h2>
+      <div id="sum-lines"></div>
+      <div style="display:grid;gap:8px;margin-top:12px" id="sum-tot"></div>
+    </aside>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/products.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+(function(){
+  var ico=ivIco,rs=ivRs,esc=ivEsc;
+  ['Karachi','Lahore','Islamabad','Rawalpindi','Faisalabad','Multan','Peshawar','Quetta','Hyderabad','Sialkot','Gujranwala','Sargodha','Bahawalpur','Sukkur','Abbottabad','Mardan','Larkana','Sheikhupura','Rahim Yar Khan','Gujrat'].forEach(function(c){var o=document.createElement('option');o.value=c;document.getElementById('cities').appendChild(o)});
+  document.getElementById('pay-ico').innerHTML=ico('cash');
+  document.getElementById('secure').innerHTML=ico('shield')+'<span>Your details are only used to deliver this order. <span class="confirm">Privacy policy confirm</span></span>';
+  function draw(){
+    var L=ivCart.lines(),t=ivCart.total();
+    document.getElementById('place').innerHTML=ico('check')+'Place order — '+rs(t);
+    document.getElementById('sum-lines').innerHTML=L.length?L.map(function(l){return '<div class="line" style="grid-template-columns:56px 1fr auto"><img src="'+(l.p.img[0]||'')+'" alt="" style="width:56px;height:56px"><div><h4>'+esc(l.p.name)+'</h4><span class="note">Qty '+l.q+'</span></div><b>'+rs(l.p.price*l.q)+'</b></div>'}).join(''):'<p class="note">Your cart is empty. <a href="shop.html" style="color:var(--g7);font-weight:700">Browse products</a></p>';
+    var saved=L.reduce(function(s,l){return s+(l.p.was?(l.p.was-l.p.price)*l.q:0)},0);
+    document.getElementById('sum-tot').innerHTML='<div class="tot"><span>Subtotal</span><span>'+rs(t)+'</span></div><div class="tot"><span>Delivery</span><span class="free">Free</span></div>'+(saved?'<div class="tot"><span>You save</span><span class="free">'+rs(saved)+'</span></div>':'')+'<div class="tot big"><span>Total (cash on delivery)</span><span>'+rs(t)+'</span></div>';
+  }
+  draw(); var _r=ivRenderCart; window.ivRenderCart=function(){_r();draw()};
+  var form=document.getElementById('co-form');
+  var rules={name:function(v){return v.trim().length>=3},phone:function(v){return /^(\+?92|0)?3\d{9}$/.test(v.replace(/[\s-]/g,''))},city:function(v){return v.trim().length>=3},addr:function(v){return v.trim().length>=10}};
+  Object.keys(rules).forEach(function(k){form[k].addEventListener('blur',function(){form[k].parentNode.classList.toggle('bad',!rules[k](form[k].value))})});
+  form.addEventListener('submit',function(e){
+    e.preventDefault(); var ok=true,first;
+    Object.keys(rules).forEach(function(k){var good=rules[k](form[k].value);form[k].parentNode.classList.toggle('bad',!good);if(!good&&!first){first=form[k];ok=false}});
+    if(!ivCart.count()){ivToast('Your cart is empty');return}
+    if(!ok){first.focus();return}
+    var n='IV'+String(Date.now()).slice(-6);
+    sessionStorage.setItem('iv_last',JSON.stringify({n:n,total:ivCart.total(),name:form.name.value.trim(),phone:form.phone.value.trim()}));
+    ivCart.clear(); location.href='thank-you.html';
+  });
+})();
+</script>
+</body>
+</html>

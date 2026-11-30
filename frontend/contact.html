@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact us | Imported Vitamins</title>
+<meta name="description" content="Contact Imported Vitamins on WhatsApp, phone or email. 46-E/3, Block 6, PECHS, Karachi.">
+<meta name="theme-color" content="#2f5b23">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<script src="assets/js/loader.js"></script><link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="contact">
+<div id="site-header"></div>
+<main class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span>Contact</span></nav>
+  <div class="page-intro contact-intro"><p class="page-kicker">We're here to help</p><h1>Contact us</h1><p>Questions about a product, expiry or your order? WhatsApp is the fastest.</p><!-- Working hours to be confirmed. --></div>
+  <div class="contact-grid" id="contact"></div>
+  <div class="map-placeholder"><div><span class="map-pin"></span><p class="page-kicker">Visit us</p><h2>PECHS, Karachi</h2><p>46-E/3, Block 6, PECHS, Karachi</p></div><a class="btn btn-ghost" href="https://maps.google.com/?q=46-E%2F3%2C+Block+6%2C+PECHS%2C+Karachi" target="_blank" rel="noopener">Open in maps</a></div>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/products.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+document.getElementById('contact').innerHTML=[
+ ['wa','WhatsApp','0302-2012526','https://wa.me/923022012526'],
+ ['phone','Call us','0333-2750875','tel:+923332750875'],
+ ['mail','Email','info@importedvitamins.com','mailto:info@importedvitamins.com'],
+ ['pin','Address','46-E/3, Block 6, PECHS, Karachi','https://maps.google.com/?q=46-E%2F3%2C+Block+6%2C+PECHS%2C+Karachi']
+].map(function(c){return '<a class="contact-card" href="'+c[3]+'"'+(c[0]==='wa'||c[0]==='pin'?' target="_blank" rel="noopener"':'')+'><span class="contact-icon">'+ivIco(c[0])+'</span><span><small>'+c[1]+'</small><b>'+c[2]+'</b></span></a>'}).join('');
+</script>
+</body>
+</html>

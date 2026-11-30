@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Product | Imported Vitamins</title>
+<meta name="description" content="Product details, strength, quantity, expiry and price. Free delivery and Cash on Delivery across Pakistan.">
+<meta name="theme-color" content="#2f5b23">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/fonts.css">
+</head>
+<body data-page="product" class="has-sticky">
+<div id="site-header"></div>
+<main class="wrap" id="pdp-root"></main>
+<section class="wrap sec"><div class="sec-h"><div><span class="eyebrow">You may also like</span><h2>Related products</h2></div></div><div class="rail" id="related"></div></section>
+<div id="site-footer"></div>
+<script src="assets/js/products.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+(function(){
+  var ico=ivIco,esc=ivEsc,rs=ivRs,C=IV_CATS;
+  var slug=new URLSearchParams(location.search).get('p');
+  var p=ivBySlug(slug)||IV_PRODUCTS.find(function(x){return x.slug.indexOf('nb-biotin-10000')===0})||IV_PRODUCTS[0];
+  var off=p.was?Math.round((1-p.price/p.was)*100):0;
+  var cat=p.cats.filter(function(c){return c!=='special-discounts'&&c!=='bundles'})[0]||p.cats[0];
+  var qty=function(){return Math.max(1,parseInt(document.getElementById('qty').value,10)||1)};
+  var waMsg=encodeURIComponent('Assalam o Alaikum, I want to order: '+p.brand+' '+p.name+' ('+rs(p.price)+')');
+  document.title=p.brand+' '+p.name+' Price in Pakistan | Imported Vitamins';
+
+  var rows=[['Brand',esc(p.brand)],['Strength',esc(p.strength||'As printed on label')],['Quantity',p.count?p.count+(p.form?' '+p.form:''):'As printed on label'],
+    ['Form',esc(p.form||'—')],
+    ['Expiry',p.expiry?'<b>'+esc(p.expiry)+'</b>':'<span class="confirm">Expiry har product par add karni hai</span>'],
+    ['Origin','Imported <span class="confirm">CONFIRM: country / importer</span>'],
+    ['Batch / lot no.','Printed on the bottle'],['Category',esc(C[cat]||'')]];
+
+  document.getElementById('pdp-root').innerHTML=
+   '<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="shop.html?cat='+cat+'">'+esc(C[cat]||'Shop')+'</a> / <span>'+esc(p.name)+'</span></nav>'+
+   '<div class="pdp">'+
+    '<div class="gallery"><div class="main"><img id="main-img" src="'+(p.img[0]||'')+'" alt="'+esc(p.brand+' '+p.name)+'" width="600" height="600"></div>'+
+     (p.img.length>1?'<div class="thumbs">'+p.img.map(function(s,i){return '<button class="'+(i?'':'on')+'" data-img="'+s+'"><img src="'+s+'" alt=""></button>'}).join('')+'</div>':'')+
+     '<p class="note" style="text-align:center;margin:12px 0 0">Packaging may vary by batch. <span class="confirm">Apni asli bottle ki photos (front, back label, expiry) lagani hain</span></p></div>'+
+    '<div>'+
+     '<span class="brand">'+esc(p.brand)+'</span><h1>'+esc(p.name)+'</h1>'+
+     '<div class="price"><b>'+rs(p.price)+'</b>'+(p.was?'<s>'+rs(p.was)+'</s><span class="save">Save '+rs(p.was-p.price)+' ('+off+'%)</span>':'')+'</div>'+
+     '<p style="margin:10px 0 0"><span class="stock'+(p.stock?'':' out')+'">'+(p.stock?'In stock':'Out of stock')+'</span></p>'+
+     '<div class="buy">'+
+      '<div class="qty"><button type="button" data-q="-1" aria-label="Decrease">−</button><input id="qty" value="1" inputmode="numeric" aria-label="Quantity"><button type="button" data-q="1" aria-label="Increase">+</button></div>'+
+      '<button class="btn btn-primary btn-lg" id="add"'+(p.stock?'':' disabled')+'>'+ico('cart')+'Add to cart</button>'+
+      '<button class="btn btn-ghost btn-lg" id="buynow"'+(p.stock?'':' disabled')+'>'+ico('cash')+'Buy now — Cash on Delivery</button>'+
+      '<a class="btn btn-wa btn-lg" href="https://wa.me/'+ivWA+'?text='+waMsg+'" target="_blank" rel="noopener">'+ico('wa')+'Ask or order on WhatsApp</a>'+
+     '</div>'+
+     '<div class="mini-trust"><div>'+ico('cash')+'Cash on Delivery</div><div>'+ico('truck')+'Free delivery, 2–4 days</div><div>'+ico('user')+'No account needed</div></div>'+
+     '<div class="box"><h2>'+ico('doc')+'Product details</h2><table class="kv">'+rows.map(function(r){return '<tr><th>'+r[0]+'</th><td>'+r[1]+'</td></tr>'}).join('')+'</table></div>'+
+     '<div class="box"><h2>'+ico('info')+'About this product</h2><p style="margin:0 0 8px">'+esc(p.brand+' '+p.name)+' is a dietary supplement'+(p.count&&p.form?' in a bottle of '+p.count+' '+p.form.toLowerCase():'')+'.</p>'+
+      '<p class="note" style="margin:0"><span class="confirm">Har product ki description, ingredients aur label ki dose label se dekh kar likhni hai — bina medical claims</span></p></div>'+
+     '<div class="box"><h2>'+ico('flask')+'How to use</h2><ul><li>Follow the directions printed on the label. Do not exceed the stated dose.</li><li>Speak to your doctor first if you are pregnant, breastfeeding, taking medicine or have a medical condition.</li><li>Store in a cool, dry place and keep out of reach of children.</li></ul></div>'+
+     '<div class="box"><h2>'+ico('seal')+'Check when your parcel arrives</h2><ul><li>Foil seal under the cap is intact</li><li>Expiry on the bottle matches this page</li><li>Batch / lot number is printed on the label</li><li>Something wrong? WhatsApp us a photo before opening.</li></ul></div>'+
+     '<p class="note" style="margin-top:14px">This product is a dietary supplement, not a medicine. It is not intended to diagnose, treat, cure or prevent any disease.</p>'+
+    '</div></div>'+
+   '<div class="sticky-buy"><div class="p"><b>'+rs(p.price)+'</b><small>'+(p.stock?'Cash on Delivery':'Out of stock')+'</small></div><button class="btn btn-primary" id="add2"'+(p.stock?'':' disabled')+'>'+ico('cart','ico-sm')+'Add to cart</button></div>';
+
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-q],[data-img],#add,#add2,#buynow'); if(!t)return;
+    if(t.dataset.q){var i=document.getElementById('qty');i.value=Math.max(1,qty()+ +t.dataset.q);}
+    else if(t.dataset.img){document.getElementById('main-img').src=t.dataset.img;document.querySelectorAll('.thumbs button').forEach(function(b){b.classList.toggle('on',b===t)});}
+    else if(t.id==='add'||t.id==='add2'){ivCart.add(p.id,t.id==='add'?qty():1);ivToast('Added to cart');ivOpenCart();}
+    else if(t.id==='buynow'){ivCart.add(p.id,qty());location.href='checkout.html';}
+  });
+  var rel=IV_PRODUCTS.filter(function(x){return x.id!==p.id&&x.stock&&x.cats.indexOf(cat)>=0}).slice(0,8);
+  document.getElementById('related').innerHTML=rel.map(ivCard).join('');
+})();
+</script>
+</body>
+</html>

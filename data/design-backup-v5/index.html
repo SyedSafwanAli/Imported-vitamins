@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#164d35">
+  <title>Imported Vitamins — Official Nature's Bounty Distributor in Pakistan</title>
+  <meta name="description" content="Nature's Bounty vitamins and Osteo Bi-Flex from the official distributor in Pakistan. Cash on Delivery and free delivery nationwide.">
+  <link rel="icon" href="assets/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/home.css">
+  <link rel="preload" as="image" href="assets/products/nb-biotin-10000mcg-120-softgels-0.webp" fetchpriority="high">
+</head>
+<body data-page="home">
+  <div id="site-header"></div>
+  <main>
+    <section class="product-hero" aria-roledescription="carousel" aria-label="Featured products">
+      <div class="hero-track" id="hero-track"></div>
+      <div class="wrap hero-controls">
+        <button type="button" class="hero-nav" data-hero-dir="-1">Previous</button>
+        <div class="hero-dots" id="hero-dots" role="group" aria-label="Choose featured product"></div>
+        <button type="button" class="hero-pause" id="hero-pause" aria-pressed="false">Pause</button>
+        <button type="button" class="hero-nav" data-hero-dir="1">Next</button>
+      </div>
+    </section>
+    <section class="trust-band" aria-label="Ordering with Imported Vitamins"><div class="wrap trust-grid" id="trust-grid"></div></section>
+    <section class="home-section category-section" id="cats"><div class="wrap"><div class="section-head"><div><span class="eyebrow">Browse the store</span><h2>Shop by category</h2></div><a href="shop.html">View all products</a></div><div class="category-grid" id="category-grid"></div></div></section>
+    <section class="home-section product-section" aria-labelledby="products-title"><div class="wrap"><div class="section-head"><div><span class="eyebrow">Selected catalogue</span><h2 id="products-title">Shop the collection</h2></div><a href="shop.html">View all products</a></div><div class="product-tabs" role="tablist" aria-label="Product selection"><button type="button" role="tab" aria-selected="true" data-product-tab="popular">Best selling</button><button type="button" role="tab" aria-selected="false" data-product-tab="new">New arrivals</button></div><div class="product-rail" id="product-rail" aria-live="polite"></div></div></section>
+    <section class="distributor-block" id="official"><div class="wrap distributor-grid"><div><span class="eyebrow eyebrow-light">Source with confidence</span><h2>Official Nature's Bounty distributor in Pakistan.</h2><p>Imported Vitamins supplies Nature's Bounty products through the official distribution channel in Pakistan.</p><div class="distributor-points" id="distributor-points"></div><a href="contact.html" class="btn distributor-button">Contact our team</a></div><aside class="certificate-placeholder" aria-label="Distributor certificate image placeholder"><span class="certificate-mark">IV</span><b>Distributor certificate</b><p>Owner to supply the verified authorisation letter or certificate image for this space.</p><span class="confirm">Certificate image required before launch</span></aside></div></section>
+    <section class="home-section offers-section"><div class="wrap"><div class="section-head"><div><span class="eyebrow">Value sets</span><h2>Bundles &amp; offers</h2></div><a href="shop.html?cat=bundles">View bundles</a></div><div class="offer-rail" id="offer-rail"></div></div></section>
+    <section class="home-section order-section"><div class="wrap"><div class="order-intro"><span class="eyebrow">Simple &amp; clear</span><h2>How ordering works</h2><p>Place your order in a few straightforward steps. We will confirm it before dispatch.</p></div><ol class="order-steps" id="order-steps"></ol></div></section>
+    <section class="home-section journal-section" id="blog"><div class="wrap"><div class="section-head"><div><span class="eyebrow">From the journal</span><h2>Wellness blog</h2></div><a href="https://importedvitamins.com/blog/" target="_blank" rel="noopener">Visit blog</a></div><div class="journal-grid" id="journal-grid"></div></div></section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="assets/js/products.js"></script><script src="assets/js/blog.js"></script><script src="assets/js/app.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var P=window.IV_PRODUCTS||[],C=window.IV_CATS||{},ico=window.ivIco,esc=window.ivEsc,rs=window.ivRs,by=window.ivBySlug;
+    var featured=[
+      {slug:'nb-biotin-10000mcg-120-softgels',theme:'amber',kicker:"Nature's Bounty · Official distributor",title:'Biotin 10,000 mcg'},
+      {slug:'natures-bounty-fish-oil-1200mg-plus-omega-3-60-softgels',theme:'ocean',kicker:"Nature's Bounty · Official distributor",title:'Fish Oil 1200 mg'},
+      {slug:'nb-d3-5000iu-150-rapid-release-softgels',theme:'sun',kicker:"Nature's Bounty · Official distributor",title:'Vitamin D3 5000 IU'},
+      {slug:'natures-bounty-advanced-magnesium-glycinate-360-mg-90-capsules',theme:'lavender',kicker:"Nature's Bounty · Official distributor",title:'Magnesium Glycinate 360 mg'},
+      {slug:'natures-bounty-hair-skin-and-nails-60-coated-caplets',theme:'rose',kicker:"Nature's Bounty · Official distributor",title:'Hair, Skin & Nails'},
+      {slug:'nb-salmon-oil-buy-2-get-cod-liver-oil-free',theme:'coral',kicker:'Bundle offer',title:'Salmon Oil — Buy 2, Get Cod Liver Oil Free'}
+    ].map(function(x){x.p=by(x.slug);return x;}).filter(function(x){return x.p;});
+    var track=document.getElementById('hero-track'),dots=document.getElementById('hero-dots'),cur=0,paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches,hold=false,timer;
+    function facts(p){return[p.strength,p.count&&p.form?p.count+' '+p.form:p.form].filter(Boolean).map(esc).join(' &middot; ');}
+    track.innerHTML=featured.map(function(x,i){var p=x.p,off=p.was?Math.round((1-p.price/p.was)*100):0;return '<article class="hero-slide theme-'+x.theme+'" role="group" aria-roledescription="slide" aria-label="'+(i+1)+' of '+featured.length+'"><div class="hero-art art-'+x.theme+'" aria-hidden="true"><span></span><span></span><span></span></div><div class="wrap hero-layout"><div class="hero-copy"><span class="hero-kicker">'+esc(x.kicker)+'</span><p class="hero-brand">'+esc(p.brand)+'</p><h1>'+esc(x.title)+'</h1><p class="hero-facts">'+facts(p)+'</p><div class="hero-price"><b>'+rs(p.price)+'</b>'+(p.was?'<s>'+rs(p.was)+'</s>':'')+(off?'<span>Save '+off+'%</span>':'')+'</div><div class="hero-actions"><button class="btn hero-add" data-add="'+p.id+'">'+ico('cart','ico-sm')+'Add to cart</button><a class="btn hero-details" href="product.html?p='+encodeURIComponent(p.slug)+'">View details</a></div></div><div class="hero-product"><img src="'+esc(p.img[0])+'" alt="'+esc(p.brand+' '+x.title)+'" width="500" height="500"'+(i===0?' fetchpriority="high"':' loading="lazy"')+'>'+(off?'<span class="hero-badge"><span>'+rs(p.price)+'</span><small>Save '+off+'%</small></span>':'')+'</div></div></article>';}).join('');
+    dots.innerHTML=featured.map(function(x,i){return '<button type="button" aria-label="Show '+esc(x.title)+'"'+(i===0?' aria-current="true"':'')+'></button>';}).join('');
+    function mark(){[].forEach.call(track.children,function(s,i){s.inert=i!==cur;});[].forEach.call(dots.children,function(d,i){if(i===cur)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current');});}
+    function go(n){cur=(n+featured.length)%featured.length;track.scrollTo({left:track.children[cur].offsetLeft,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});mark();}
+    function play(){clearInterval(timer);if(!paused&&!hold)timer=setInterval(function(){go(cur+1);},6500);}
+    document.querySelectorAll('[data-hero-dir]').forEach(function(b){b.onclick=function(){go(cur+Number(b.dataset.heroDir));play();};});
+    dots.onclick=function(e){var b=e.target.closest('button');if(b){go([].indexOf.call(dots.children,b));play();}};
+    document.getElementById('hero-pause').onclick=function(){paused=!paused;this.setAttribute('aria-pressed',paused);this.textContent=paused?'Play':'Pause';play();};
+    track.addEventListener('scroll',function(){clearTimeout(track._s);track._s=setTimeout(function(){var n=Math.round(track.scrollLeft/track.clientWidth);if(n!==cur){cur=n;mark();}},80);},{passive:true});
+    track.parentElement.addEventListener('mouseenter',function(){hold=true;play();});track.parentElement.addEventListener('mouseleave',function(){hold=false;play();});track.parentElement.addEventListener('focusin',function(){hold=true;play();});track.parentElement.addEventListener('focusout',function(e){if(!track.parentElement.contains(e.relatedTarget)){hold=false;play();}});mark();play();
+    var trusts=[['shield','Official distributor','Nature’s Bounty in Pakistan'],['cash','Cash on Delivery','Pay the rider at your door'],['truck','Free delivery','All over Pakistan'],['clock','Usually 2–4 working days','From order confirmation'],['swap','15-day exchange','Unused items with seal intact']];document.getElementById('trust-grid').innerHTML=trusts.map(function(x){return '<div class="trust-item"><span class="trust-icon">'+ico(x[0])+'</span><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span></div>';}).join('');
+    var cats=[['heart-health','heart','#f2f8eb','#cfe6d5'],['bone-joint-health','bone','#eef1fb','#d8d6f1'],['beauty-support','sparkle','#fff0f4','#f0cad6'],['hair-care','hair','#faedf4','#eccfe0'],['energy-support','sun','#fff8df','#f1df9c'],['sleep-support','moon','#f1effb','#d8d1ed'],['womens-health','user','#fff0ec','#f3d2c8'],['mens-health','user','#edf6f5','#cfe2df']];document.getElementById('category-grid').innerHTML=cats.filter(function(x){return C[x[0]];}).map(function(x){return '<a class="category-tile" href="shop.html?cat='+x[0]+'"><span style="--tile-a:'+x[2]+';--tile-b:'+x[3]+'">'+ico(x[1])+'</span><b>'+esc(C[x[0]])+'</b></a>';}).join('');
+    var bestSlugs=featured.map(function(x){return x.p.slug;}),inStock=P.filter(function(p){return p.stock;}),popular=bestSlugs.map(by).filter(Boolean).concat(inStock.filter(function(p){return bestSlugs.indexOf(p.slug)<0&&!p.bundle;}).slice(0,4)),fresh=inStock.filter(function(p){return!p.bundle;}).slice(0,8);
+    function drawProducts(which){document.getElementById('product-rail').innerHTML=(which==='new'?fresh:popular).slice(0,8).map(window.ivCard).join('');}document.querySelectorAll('[data-product-tab]').forEach(function(b){b.onclick=function(){document.querySelectorAll('[data-product-tab]').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false');});drawProducts(b.dataset.productTab);};});drawProducts('popular');
+    var points=[['seal','Official distribution channel'],['barcode','Batch and expiry information'],['wa','WhatsApp and phone support'],['truck','Free nationwide delivery']];document.getElementById('distributor-points').innerHTML=points.map(function(x){return '<div>'+ico(x[0])+'<span>'+x[1]+'</span></div>';}).join('');
+    var offers=inStock.filter(function(p){return p.bundle;}).concat(inStock.filter(function(p){return!p.bundle&&p.cats.indexOf('special-discounts')>-1;})).slice(0,8);document.getElementById('offer-rail').innerHTML=offers.map(window.ivCard).join('');
+    var steps=[['cart','Add to cart','Choose the products you want.'],['user','Enter 4 details','Name, phone, city and address.'],['phone','We confirm','By a call or WhatsApp message.'],['cash','Pay the rider','On delivery after checking the parcel.']];document.getElementById('order-steps').innerHTML=steps.map(function(x,i){return '<li><span class="step-no">0'+(i+1)+'</span><span class="step-icon">'+ico(x[0])+'</span><div><b>'+x[1]+'</b><p>'+x[2]+'</p></div></li>';}).join('');
+    var blogs=(window.IV_BLOG||[]).filter(function(b){return b.img;}).slice(0,3);document.getElementById('journal-grid').innerHTML=blogs.map(function(b){return '<a class="journal-card" href="'+esc(b.url)+'" target="_blank" rel="noopener"><img src="'+esc(b.img)+'" alt="" width="600" height="360" loading="lazy"><span><small>Wellness journal</small><h3>'+esc(b.t)+'</h3><em>Read article</em></span></a>';}).join('');
+  }());
+  </script>
+</body>
+</html>

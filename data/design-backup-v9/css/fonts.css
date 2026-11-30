@@ -1,0 +1,39 @@
+/* Brand typography: Dharma Gothic (display headings) + SF Pro Display (everything else).
+   - Dharma Gothic is a commercial font (Dharma Type). Once licensed, put the webfont files in assets/fonts/
+     (DharmaGothicE-Bold.woff2 / -ExBold.woff2) and they load automatically. Until then "Antonio" (free, very similar
+     condensed gothic) is used.
+   - SF Pro Display is Apple's system font: Apple's licence does not allow hosting it on a website, so we use it
+     through the system font stack (shows SF Pro on iPhone, iPad and Mac) and Inter on Android/Windows, which is
+     the closest free match. */
+@font-face{font-family:"Dharma Gothic E";src:local("Dharma Gothic E Bold"),local("DharmaGothicE-Bold"),url(../fonts/DharmaGothicE-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Dharma Gothic E";src:local("Dharma Gothic E ExBold"),local("DharmaGothicE-ExBold"),url(../fonts/DharmaGothicE-ExBold.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{
+  --font-display:"Dharma Gothic E","Antonio","Oswald",Impact,sans-serif;
+  --font-ui:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Segoe UI",Roboto,system-ui,sans-serif;
+  --font:var(--font-ui);
+}
+html body,body button,body input,body select,body textarea{font-family:var(--font-ui)}
+/* every element that used Manrope / Cormorant / Fraunces now follows the brand pair */
+body [style*="Manrope"],body .pcard-info h3,body .hact-tx,body .nav a,body .nav-link{font-family:var(--font-ui)!important}
+/* display headings */
+body .section-head h2,body .feed-head h2,body .reels-head h2,body .quality-copy h2,body .pb-copy h3,body .op-body h2,body .op-big,
+body .shop-h h1,body .pdp h1,body .co h1,body .ty h1,body .sc-cap b,body .order-flow h3{
+  font-family:var(--font-display)!important;font-weight:700!important;letter-spacing:.005em!important;text-transform:uppercase;line-height:1.02!important
+}
+body .section-head h2{font-size:40px!important}
+body .reels-head h2{font-size:58px!important}
+body .quality-copy h2{font-size:48px!important;max-width:620px}
+body .pb-copy h3{font-size:50px!important}
+body .op-body h2{font-size:42px!important}
+body .op-big{font-size:58px!important;line-height:.95!important}
+body .sc-cap b{font-size:34px!important}
+body .shop-h h1,body .pdp h1{font-size:46px!important}
+@media(max-width:700px){
+  body .section-head h2{font-size:30px!important}
+  body .reels-head h2{font-size:38px!important}
+  body .quality-copy h2{font-size:34px!important}
+  body .pb-copy h3{font-size:38px!important}
+  body .op-big{font-size:44px!important}
+  body .op-body h2{font-size:32px!important}
+  body .shop-h h1,body .pdp h1{font-size:34px!important}
+}

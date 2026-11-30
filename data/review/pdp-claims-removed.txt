@@ -1,0 +1,52 @@
+Sentences removed from product descriptions (medical / disease / clinical claims):
+
+4810: Reduce Risk of Coronary Heart Disease.
+4692: This glucosamine formula also includes Joint Shield™ 5-LOXIN Advanced®, a highly concentrated herbal extract that helps improve joint comfort within 7 days† and continues to improve over time.
+4658: Clinically Studied Ingredient for Heart Health.
+4510: Clinically Studied Ingredient.
+4510: Melatonin improves sleep quality and promote tranqulity if we experience jet lag or occasional sleeplessness.
+4510: it helps us to fell asleep faster and stay asleep longer.  (follows a removed sentence)
+4268: Clinically Studied Ingredient For Healthy Vision.
+4227: Additionally improves health of nails, hair and skin
+4113: Nature’s Bounty Vitamin C with Rose Hips provides 1000 mg of Vitamin C per caplet along with Rose Hips extract to support a healthy immune system and fight free radicals in the body.
+4110: Nature’s Bounty Intimacy Booster combines KSM-66 Ashwagandha with Ginseng in a formula clinically studied to support arousal, lubrication, and orgasm, while helping to ease everyday stress so couples can relax and connect.
+3919: As an antioxidant, Vitamin C helps fight free radicals in the body.
+3915: This glucosamine formula includes Joint Shield™ 5-LOXIN Advanced®, a highly concentrated herbal extract that helps improve joint comfort within 7 days† and continues to improve over time. ‡ The Turmeric in this formula is specifically designed to provide the most optimal levels of Curcumin.
+3677: Additionally improves health of nails, hair and skin.
+3669: This antioxidant-rich bundle combines Selenium and Vitamin E to help fight oxidative stress and support immune health.
+3660: Together, they help support cardiovascular health, maintain healthy cholesterol levels, support immunity, and promote overall wellness.
+3499: With KSM-66® Ashwagandha to improve orgasm, enhance arousal and lubrication, and help reduce everyday stress.
+3499: To help you get the most enjoyment out of your intimate experiences, Nature’s Bounty® Optimal Solutions® Intimacy Booster features clinically studied botanical ingredients to enhance sensual pleasure.
+3499: This innovative formula combines Ginseng, an herbal ingredient used for thousands of years, with KSM-66® Ashwagandha, an Ayurvedic herb clinically shown to improve orgasm, enhance arousal and lubrication, and help ease everyday stress so you can relax and connect.
+3493: Clinically studied blend of citrus extracts, including Orange and Grapefruit, helps to boost fat metabolism and reduce waist circumference.
+3493: Featuring two unique, clinically studied ingredients with different benefits for weight management and a healthy metabolism, Nature’s Bounty Optimal Solutions Metabolism Booster is a great addition to your wellness routine.
+3491: Clinically shown to help grow thicker, fuller hair in three months.
+3080: This glucosamine formula also includes Joint Shield™ 5-LOXIN Advanced®, a highly concentrated herbal extract that helps improve joint comfort within 7 days† and continues to improve over time.
+2927: Nature’s Bounty® Turmeric 1,000mg contains antioxidants, which help fight radicals in the body.
+2924: Support a calm state of mind with Nature’s Bounty® Anxiety and Stress Relief tablets. * Featuring clinically studied Ashwagandha KSM-66®, this herbal supplement helps with a healthy response to occasional stress. * 200 mg of L-Theanine per serving supports a relaxed mood. * Contains 50 tablets
+997: Helps in maintaining healthy blood sugar level.
+997: It plays an important role in improving the metabolizing process of nutrients, which include sugar, protein and fat,this in result helps in keeping the blood sugar levels normal..
+997: it also helps to release energy from the stored cells.  (follows a removed sentence)
+890: Clinically Studied Ingredient for Heart Health.
+824: Clinically Studied Ingredient.
+824: Melatonin improves sleep quality and promote tranqulity if we experience jet lag or occasional sleeplessness.
+824: it helps us to fell asleep faster and stay asleep longer.  (follows a removed sentence)
+821: Melatonin improves sleep quality and promote tranqulity if we experience jet lag or occasional sleeplessness.
+821: it helps us to fell asleep faster and stay asleep longer.  (follows a removed sentence)
+816: Clinically Studied Ingredient.
+816: Melatonin improves sleep quality and promote tranqulity if we experience jet lag or occasional sleeplessness.
+816: it helps us to fell asleep faster and stay asleep longer.  (follows a removed sentence)
+728: Arginine supports the effect of exercise and improves circulation through different pathways in the body.
+708: These antioxidants help fight free radicals.
+705: These antioxidants help fight free radicals.
+694: These antioxidants help fight free radicals.
+677: Clinically Studied Ingredient For Healthy Vision.
+642: The B Vitamin Complex is made up of several vitamins that work well together to support heart and nervous system health and thus improve our daily living.
+581: Guaranteed Quality & Laboratory Tested.
+294: Reduce the Risk of Osteoporosis
+292: MAY REDUCE THE RISK OF OSTEOPOROSIS
+292: This combination supplement is used to prevent low blood calcium levels in people who do not get enough calcium from their diets.
+292: It may be used to treat conditions caused by: Weak Bones, Hypoparathyroidism, A Certain Muscle Disease.
+290: MAY REDUCE THE RISK OF OSTEOPOROSIS
+290: This combination supplement is used to prevent low blood calcium levels in people who do not get enough calcium from their diets.
+290: It may be used to treat conditions caused by: Weak Bones, Hypoparathyroidism, A Certain Muscle Disease.

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact us | Imported Vitamins</title>
+<meta name="description" content="Contact Imported Vitamins on WhatsApp, phone or email. 46-E/3, Block 6, PECHS, Karachi.">
+<meta name="theme-color" content="#2f5b23">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/fonts.css">
+</head>
+<body data-page="contact">
+<div id="site-header"></div>
+<main class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span>Contact</span></nav>
+  <h1 style="font-size:28px">Contact us</h1>
+  <p class="note" style="font-size:15px">Questions about a product, expiry or your order? WhatsApp is the fastest. <span class="confirm">Working hours confirm</span></p>
+  <div class="how" id="contact" style="margin-top:18px"></div>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/products.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+document.getElementById('contact').innerHTML=[
+ ['wa','WhatsApp','<a href="https://wa.me/923022012526">0302-2012526</a><br><a href="https://wa.me/923332750875">0333-2750875</a>'],
+ ['phone','Call','<a href="tel:+923022012526">+92 302 2012526</a><br><a href="tel:+923332750875">+92 333 2750875</a>'],
+ ['mail','Email','<a href="mailto:info@importedvitamins.com">info@importedvitamins.com</a>'],
+ ['pin','Address','46-E/3, Block 6, PECHS, Karachi']
+].map(function(c){return '<div class="step" style="flex-direction:column"><span class="ib">'+ivIco(c[0])+'</span><div><b>'+c[1]+'</b><p>'+c[2]+'</p></div></div>'}).join('');
+</script>
+</body>
+</html>
