@@ -295,3 +295,12 @@ body[data-page=product] .rv-form h3{font-family:var(--font-display);text-transfo
 @media(max-width:1000px){.pd-check-strip{grid-template-columns:1fr;gap:16px}.pd-check-strip h2{max-width:none!important}.pd-check-strip ul{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){.pd-rv{grid-template-columns:1fr;gap:28px}.rv-side{position:static}}
 @media(max-width:700px){.pd-check-strip{padding:22px 20px;margin-top:40px}.pd-check-strip ul{grid-template-columns:1fr}.rv-row{grid-template-columns:1fr}.rv-form{padding:20px}.rv-form>.pd-btn{justify-self:stretch}.rv-score>b{font-size:46px}}
+/* mobile: credentials badges move below the buy box (title and price come right after the photo) */
+@media(max-width:900px){
+  .pd-top{display:flex;flex-direction:column}
+  .pd-gallery{display:contents}
+  .pd-main{order:1}
+  .pd-thumbs{order:2;margin-top:-14px}
+  .pd-info{order:3}
+  .pd-badges{order:4;margin-top:-6px}
+}
