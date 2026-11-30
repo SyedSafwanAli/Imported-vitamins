@@ -97,12 +97,16 @@ b.addEventListener('click',function(){if(v.paused){v.play();b.setAttribute('aria
   }
   function show(i) {
     cur = (i + ITEMS.length) % ITEMS.length; var r = ITEMS[cur];
+    // only one video decodes at a time: stop the feed previews behind the viewer
+    track.querySelectorAll('video').forEach(function (v) { v.pause(); });
+    mv.preload = 'auto';
     mv.src = r.src; mv.poster = r.poster; mv.loop = false; mv.currentTime = 0;
     list.innerHTML = r.products.map(card).join('');
     document.getElementById('sv-count').textContent = r.products.length + (r.products.length > 1 ? ' products' : ' product');
     mv.play().catch(function () { mv.muted = true; mv.play().catch(function () {}); }).then(ui); ui();
   }
-  function close() { mv.pause(); mv.removeAttribute('src'); mv.load(); modal.hidden = true; document.body.style.overflow = ''; if (last) last.focus(); }
+  function close() { mv.pause(); mv.removeAttribute('src'); mv.load(); modal.hidden = true; document.body.style.overflow = ''; if (last) last.focus();
+    if (!reduce) track.querySelectorAll('video').forEach(function (v) { var r = v.getBoundingClientRect(); if (r.right > 0 && r.left < innerWidth && r.bottom > 0 && r.top < innerHeight) v.play().catch(function () {}); }); }
   track.addEventListener('click', function (e) {
     var c = e.target.closest('.feed-open, .feed-more'); if (!c) return;
     last = c; mv.muted = false; modal.hidden = false; document.body.style.overflow = 'hidden'; show(+c.dataset.i);
