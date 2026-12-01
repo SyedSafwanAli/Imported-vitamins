@@ -72,7 +72,7 @@ b.addEventListener('click',function(){if(v.paused){v.play();b.setAttribute('aria
       '<button class="feed-open" type="button" data-i="' + i + '" aria-label="Watch reel' + (p ? ': ' + esc(p.title || p.name) : '') + '">' +
         '<video muted loop playsinline preload="none" poster="' + r.poster + '" src="' + r.clip + '"></video></button>' +
       '<span class="feed-ig" aria-hidden="true">' + igIco + '</span>' +
-      (ps.length ? '<div class="feed-thumbs">' + ps.slice(0, 2).map(function (q) { return '<a class="feed-thumb" href="product.html?p=' + encodeURIComponent(q.slug) + '" aria-label="Shop ' + esc(q.title || q.name) + '"><img src="' + q.img[0] + '" alt="" loading="lazy"></a>'; }).join('') +
+      (ps.length ? '<div class="feed-thumbs">' + ps.slice(0, 2).map(function (q) { return '<a class="feed-thumb" href="product.html?p=' + encodeURIComponent(q.slug) + '" aria-label="Shop ' + esc(q.title || q.name) + '"><img src="' + q.img[0].replace(/-0\.webp$/, '-0-300.webp') + '" alt="" loading="lazy" decoding="async" width="56" height="56"></a>'; }).join('') +
         (ps.length > 2 ? '<button class="feed-more" type="button" data-i="' + i + '" aria-label="See all ' + ps.length + ' products">+' + (ps.length - 2) + '</button>' : '') + '</div>' : '') +
     '</div>';
   }).join('');

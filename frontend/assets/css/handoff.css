@@ -12,7 +12,31 @@
 .sb-chip,.sb-clear,.sb-btn,.sb-sort select,.rv-tools select{min-height:44px}
 .feed-arrows button,.sv-btn,.sv-nav,.rm-x,.fd-x,.rv-x{min-width:44px!important;min-height:44px!important}
 .pd-qty button{width:44px;height:44px}
-.cl-qty button{min-width:36px;min-height:36px}
+.cl-qty button{min-width:44px!important;min-height:44px!important}
+/* 16. second pass: header, hero, sections, cards, cart and footer targets were 17-39 px tall */
+.mobile-menu-toggle,.logo,.cart-action{min-height:44px}
+.logo{display:inline-flex;align-items:center}
+.iv-search button{width:44px!important;height:44px!important;flex:none}
+.iv-search input{min-height:44px}
+.banner-shop{min-height:44px;padding-top:0!important;padding-bottom:0!important}
+.hero-arrow{width:44px!important;height:44px!important}
+.section-head a,.feed-btn,.product-tabs button{min-height:44px;display:inline-flex;align-items:center}
+.pcard-add{height:44px!important}
+.f3-social a{width:44px!important;height:44px!important}
+.f3-col{gap:0!important}
+.f3-col a{min-height:44px;display:flex;align-items:center}
+.drawer-h .x,.x{min-height:44px}
+.cl-rm{min-height:44px;display:inline-flex;align-items:center}
+.crumbs a{min-width:44px;justify-content:center}
+.crumbs a,.pd-brand{min-height:44px;display:inline-flex;align-items:center}
+.crumbs{align-items:center;padding-top:0!important;padding-bottom:0!important}
+.pd-qty input{height:44px}
+.mobile-links a,.mobile-contact a,.mobile-cat,.mobile-menu-head button{min-height:44px;align-items:center}
+@media(min-width:861px){
+  .iv-utility .wrap{min-height:44px}
+  .utility-links a{min-height:44px}
+  .nav a,.nav-link{min-height:44px;padding-top:0!important;padding-bottom:0!important;display:inline-flex!important;align-items:center}
+}
 
 /* 3. hero: one H1 on the page, the other slide titles are h2.hero-t with the same look */
 .banner-copy :is(h1,.hero-t){font-family:var(--font-display)!important;font-weight:700!important;text-transform:uppercase;letter-spacing:.005em!important;line-height:.95!important;margin:0;font-size:clamp(2.6rem,4.6vw,4.6rem)!important}
