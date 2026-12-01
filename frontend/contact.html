@@ -7,13 +7,10 @@
 <meta name="description" content="Contact Imported Vitamins on WhatsApp, phone or email. 46-E/3, Block 6, PECHS, Karachi.">
 <meta name="theme-color" content="#2f5b23">
 <link rel="icon" href="assets/img/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<script src="assets/js/loader.js"></script><link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<script src="assets/js/loader.js"></script><link rel="preload" href="assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/antonio-700.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/pages.css">
-</head>
+<link rel="stylesheet" href="assets/css/handoff.css"></head>
 <body data-page="contact">
 <div id="site-header"></div>
 <main class="wrap">
@@ -28,7 +25,7 @@
 <script>
 document.getElementById('contact').innerHTML=[
  ['wa','WhatsApp','0302-2012526','https://wa.me/923022012526'],
- ['phone','Call us','0333-2750875','tel:+923332750875'],
+ ['phone','Call us','0302-2012526','tel:+923022012526'],
  ['mail','Email','info@importedvitamins.com','mailto:info@importedvitamins.com'],
  ['pin','Address','46-E/3, Block 6, PECHS, Karachi','https://maps.google.com/?q=46-E%2F3%2C+Block+6%2C+PECHS%2C+Karachi']
 ].map(function(c){return '<a class="contact-card" href="'+c[3]+'"'+(c[0]==='wa'||c[0]==='pin'?' target="_blank" rel="noopener"':'')+'><span class="contact-icon">'+ivIco(c[0])+'</span><span><small>'+c[1]+'</small><b>'+c[2]+'</b></span></a>'}).join('');

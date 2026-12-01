@@ -111,7 +111,7 @@
         (p.img.length > 1 ? '<div class="pd-thumbs">' + p.img.map(function (s, i) { return '<button class="' + (i ? '' : 'on') + '" data-img="' + s + '" aria-label="Photo ' + (i + 1) + '"><img src="' + s + '" alt=""></button>'; }).join('') + '</div>' : '') +
         '<ul class="pd-badges" aria-label="Product credentials">' +
           '<li><img src="assets/img/live/badge-made-in-usa.webp" alt="" width="64" height="64" loading="lazy"><span><b>Made in USA</b><small>By Nature’s Bounty</small></span></li>' +
-          '<li><img src="assets/img/live/badge-halal.webp" alt="" width="64" height="64" loading="lazy"><span><b>Certified Halal</b><small>Halal product</small></span></li>' +
+          '<li><img src="assets/img/live/badge-halal.webp" alt="" width="64" height="64" loading="lazy"><span><b>Halal</b><small>As printed on the label</small></span></li>' +
           '<li><img src="assets/img/live/sole-distributor-badge.webp" alt="" width="64" height="64" loading="lazy"><span><b>Sole distributor</b><small>Nature’s Bounty in Pakistan</small></span></li>' +
         '</ul>' +
       '</div>' +
@@ -127,9 +127,9 @@
         '<div class="pd-buy"><div class="pd-qty"><button type="button" data-q="-1" aria-label="Decrease quantity">−</button><input id="qty" value="1" inputmode="numeric" aria-label="Quantity"><button type="button" data-q="1" aria-label="Increase quantity">+</button></div>' +
           '<button class="pd-btn pd-btn-main" id="add">' + ico('cart') + 'Add to cart</button></div>' +
         '<ul class="pd-trust">' +
-          '<li><img src="assets/img/icons3d/trust-cod.webp" alt="" width="40" height="40"><span><b>Cash on Delivery</b><small>Pay when it arrives</small></span></li>' +
-          '<li><img src="assets/img/icons3d/trust-delivery.webp" alt="" width="40" height="40"><span><b>Free delivery</b><small>2–4 working days</small></span></li>' +
-          '<li><img src="assets/img/icons3d/trust-official.webp" alt="" width="40" height="40"><span><b>100% original</b><small>Direct from the sole distributor</small></span></li>' +
+          '<li><img src="assets/img/icons3d/trust-cod.webp" alt="" width="40" height="40" loading="lazy"><span><b>Cash on Delivery</b><small>Pay when it arrives</small></span></li>' +
+          '<li><img src="assets/img/icons3d/trust-delivery.webp" alt="" width="40" height="40" loading="lazy"><span><b>Free delivery</b><small>2–4 working days</small></span></li>' +
+          '<li><img src="assets/img/icons3d/trust-official.webp" alt="" width="40" height="40" loading="lazy"><span><b>100% original</b><small>Direct from the sole distributor</small></span></li>' +
         '</ul>' +
       '</div>' +
     '</section>' +
@@ -207,7 +207,7 @@
     document.getElementById('pd-price').innerHTML = priceHTML();
     document.getElementById('pd-stock').innerHTML = stockHTML();
     document.getElementById('st-price').textContent = rs(c.price);
-    document.getElementById('st-sub').textContent = sel ? varName(sel).t : 'Cash on Delivery';
+    document.getElementById('st-sub').textContent = !c.stock ? 'Out of stock' : sel ? varName(sel).t : 'Cash on Delivery';
     var se = document.getElementById('spec-exp'); if (se) se.textContent = expiryText();
     var tag = document.getElementById('pd-tag'); if (tag) { tag.textContent = 'Sale ' + o + '%'; tag.hidden = !o; }
     ['add', 'add2'].forEach(function (id) { var b = document.getElementById(id); if (b) b.disabled = !c.stock; });

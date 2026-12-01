@@ -1,5 +1,5 @@
 /* Product detail page (product.html + assets/js/product.js). Loaded after pages.css. */
-body[data-page=product]{--pg:#627f3a;--pg-d:#3e5424;--pg-l:#f2f6ea;--tile:#f4f5f1;--tx:#1c1c1c;--mu:#6b7466;--ln:#e3e7e1;--ln2:#d7ddd2;--red:#e2483d;--wa:#1fa855;background:#fff}
+body[data-page=product]{--pg:#627f3a;--pg-d:#3e5424;--pg-l:#f2f6ea;--tile:#f4f5f1;--tx:#1c1c1c;--mu:#6b7466;--ln:#e3e7e1;--ln2:#d7ddd2;--red:#c8372c;--wa:#1fa855;background:#fff}
 body[data-page=product] #pdp-root{padding-bottom:0}
 body[data-page=product] .crumbs{margin:22px 0 18px}
 body[data-page=product] .crumbs span{color:var(--tx)}

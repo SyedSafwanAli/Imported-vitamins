@@ -1,16 +1,19 @@
-/* Brand typography: Dharma Gothic (display headings) + SF Pro Display (everything else).
-   - Dharma Gothic is a commercial font (Dharma Type). Once licensed, put the webfont files in assets/fonts/
-     (DharmaGothicE-Bold.woff2 / -ExBold.woff2) and they load automatically. Until then "Antonio" (free, very similar
-     condensed gothic) is used.
-   - SF Pro Display is Apple's system font: Apple's licence does not allow hosting it on a website, so we use it
-     through the system font stack (shows SF Pro on iPhone, iPad and Mac) and Inter on Android/Windows, which is
-     the closest free match. */
-@font-face{font-family:"Dharma Gothic E";src:local("Dharma Gothic E Bold"),local("DharmaGothicE-Bold"),url(../fonts/DharmaGothicE-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:"Dharma Gothic E";src:local("Dharma Gothic E ExBold"),local("DharmaGothicE-ExBold"),url(../fonts/DharmaGothicE-ExBold.woff2) format("woff2");font-weight:800;font-display:swap}
+/* Brand typography (self-hosted, no Google Fonts request):
+   - Poppins: all body and UI text (brand font). 400/500/600/700/800, latin subset.
+   - Antonio Bold: the one display font, for uppercase headings.
+   Both are SIL Open Font License 1.1 (free for web use, see assets/fonts/OFL-poppins.txt and OFL-antonio.txt). */
+@font-face{font-family:"Poppins";src:url(../fonts/poppins-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Poppins";src:url(../fonts/poppins-500.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Poppins";src:url(../fonts/poppins-600.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Poppins";src:url(../fonts/poppins-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Poppins";src:url(../fonts/poppins-800.woff2) format("woff2");font-weight:800 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Antonio";src:url(../fonts/antonio-700.woff2) format("woff2");font-weight:600 800;font-style:normal;font-display:swap}
 :root{
-  --font-display:"Dharma Gothic E","Antonio","Arial Narrow","Roboto Condensed",sans-serif;
-  --font-ui:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Segoe UI",Roboto,system-ui,sans-serif;
+  --font-display:"Antonio","Arial Narrow",sans-serif;
+  --font-ui:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --font:var(--font-ui);
+  --serif:var(--font-display);
+  --script:var(--font-display);
 }
 html body,body button,body input,body select,body textarea{font-family:var(--font-ui)}
 /* every element that used Manrope / Cormorant / Fraunces now follows the brand pair */

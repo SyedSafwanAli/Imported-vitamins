@@ -113,26 +113,42 @@
   window.ivRs = rs; window.ivEsc = esc; window.ivWA = WA;
 
   /* ---------- product card ---------- */
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var MIDX = { January: 0, February: 1, March: 2, April: 3, May: 4, June: 5, July: 6, August: 7, September: 8, October: 9, November: 10, December: 11 };
+  function shortExp(p, v) { // "Exp Dec 2026" for the option the card shows, from the expiry option label or p.expiry (MM/YYYY)
+    var m = v && /([A-Za-z]+)\s+(\d{4})/.exec(v.label);
+    if (m && MIDX[m[1]] != null) return 'Exp ' + MON[MIDX[m[1]]] + ' ' + m[2];
+    if (v) return '';
+    m = /^(\d{1,2})\/(\d{4})$/.exec(p.expiry || '');
+    return m ? 'Exp ' + MON[+m[1] - 1] + ' ' + m[2] : '';
+  }
+  function srcset(src) { return /-0\.webp$/.test(src) ? ' srcset="' + src.replace(/\.webp$/, '-300.webp') + ' 300w, ' + src + ' 600w" sizes="(max-width:700px) 46vw, 280px"' : ''; }
   window.ivCard = function (p) {
-    // Clean retail card (reference: nutrifactor.com.pk): borderless, light image tile, centred name and price,
-    // "Add to cart" slides up over the image on hover (always visible on touch screens).
-    var off = p.was ? Math.round((1 - p.price / p.was) * 100) : 0;
-    var url = 'product.html?p=' + encodeURIComponent(p.slug);
+    // One card template for every state: sale %, "From Rs X" (several expiry options), offer chip, bundle, out of stock.
+    var vars = (p.vars || []).filter(function (v) { return v.stock; });
+    var shown = vars.length ? vars.reduce(function (a, v) { return v.price < a.price ? v : a; }) : null;
+    var price = shown ? shown.price : p.price, was = shown ? shown.was : p.was;
+    var off = was && was > price ? Math.round((1 - price / was) * 100) : 0;
+    var url = 'product.html?p=' + encodeURIComponent(p.slug), name = p.title || p.name;
     var facts = [p.strength, p.count && p.form ? p.count + ' ' + p.form : p.count ? p.count + ' count' : null].filter(Boolean).join(' · ');
-    var tag = !p.stock ? '<span class="pcard-tag out">Sold out</span>' : off ? '<span class="pcard-tag sale">Sale ' + off + '%</span>' : '';
-    return '<article class="card pcard">' +
+    var exp = shortExp(p, shown), chip = [off ? off + '% off' : '', exp].filter(Boolean).join(' · ');
+    var tag = !p.stock ? '<span class="pcard-tag out">Out of stock</span>' : off ? '<span class="pcard-tag sale">-' + off + '%</span>' : '';
+    return '<article class="card pcard' + (p.stock ? '' : ' is-out') + '">' +
       '<div class="pcard-media">' +
-        '<a href="' + url + '" class="pcard-img" tabindex="-1" aria-hidden="true">' +
-          (p.img[0] ? '<img src="' + p.img[0] + '" alt="" loading="lazy" width="300" height="300">' : '') + '</a>' +
+        '<a href="' + url + '" class="pcard-img" tabindex="-1">' +
+          (p.img[0] ? '<img src="' + p.img[0] + '"' + srcset(p.img[0]) + ' alt="' + esc(p.brand + ' ' + name) + '" loading="lazy" decoding="async" width="300" height="300">' : '') + '</a>' +
         tag + (p.bundle ? '<span class="pcard-tag bundle">Bundle</span>' : '') +
-        '<button class="pcard-add" data-add="' + p.id + '"' + (p.stock ? '' : ' disabled') + '>' + ico('cart', 'ico-sm') + '<span>' + (p.stock ? 'Add to cart' : 'Sold out') + '</span></button>' +
+        '<button class="pcard-add" data-add="' + p.id + '"' + (p.stock ? '' : ' disabled') + '>' + ico('cart', 'ico-sm') + '<span>' + (p.stock ? 'Add to cart' : 'Out of stock') + '</span></button>' +
       '</div>' +
       '<div class="pcard-info">' +
-        '<h3><a href="' + url + '">' + esc(p.title || p.name) + '</a></h3>' +
+        '<h3><a href="' + url + '">' + esc(name) + '</a></h3>' +
         (facts ? '<p class="pcard-meta">' + esc(facts) + '</p>' : '') +
-        '<p class="pcard-price">' + (p.was ? '<s>' + rs(p.was) + '</s>' : '') + '<b' + (p.was ? ' class="sale"' : '') + '>' + rs(p.price) + '</b></p>' +
+        (p.stock && chip ? '<p class="pcard-chip">' + esc(chip) + '</p>' : '') +
+        '<p class="pcard-price">' + (vars.length > 1 ? '<span class="pcard-from">From</span>' : '') + (off ? '<s>' + rs(was) + '</s>' : '') + '<b' + (off ? ' class="sale"' : '') + '>' + rs(price) + '</b></p>' +
       '</div></article>';
   };
+  // lists: in-stock first, out-of-stock last (stable)
+  window.ivStockFirst = function (list) { return list.map(function (p, i) { return [p, i]; }).sort(function (a, b) { return (b[0].stock - a[0].stock) || (a[1] - b[1]); }).map(function (x) { return x[0]; }); };
 
 
   /* ---------- layout ---------- */
@@ -148,7 +164,7 @@
   ];
   var catLink = function (c, cls) { return '<a class="' + (cls || '') + '" href="shop.html?cat=' + encodeURIComponent(c[0]) + '"><img src="assets/img/cat-icons/' + c[0] + '.webp" alt="" width="48" height="48"><span>' + esc(c[1]) + '</span></a>'; };
   var popularProducts = P.filter(function (p) { return p.stock; }).slice(0, 4);
-  var megaProducts = popularProducts.map(function (p) { return '<a class="mega-product" href="product.html?p=' + encodeURIComponent(p.slug) + '"><img src="' + esc(p.img[0] || '') + '" alt="" width="48" height="48"><span><b>' + esc(p.title || p.name) + '</b><em>' + rs(p.price) + '</em></span></a>'; }).join('');
+  var megaProducts = popularProducts.map(function (p) { return '<a class="mega-product" href="product.html?p=' + encodeURIComponent(p.slug) + '"><img src="' + esc(p.img[0] || '') + '" alt="' + esc(p.brand + ' ' + (p.title || p.name)) + '" width="48" height="48" loading="lazy"><span><b>' + esc(p.title || p.name) + '</b><em>' + rs(p.price) + '</em></span></a>'; }).join('');
   var navLinks = '<li><a href="index.html"' + (page === 'home' ? ' class="on" aria-current="page"' : '') + '>Home</a></li><li><a href="shop.html"' + (page === 'shop' ? ' class="on" aria-current="page"' : '') + '>All Products</a></li><li class="nav-has-panel"><button class="nav-link" data-mega-toggle aria-expanded="false" aria-controls="need-mega">Shop by Need <svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></li><li><a href="shop.html?cat=special-discounts"' + (page === 'offers' ? ' class="on" aria-current="page"' : '') + '>Offers <small class="offer-pill">Up to 70%</small></a></li><li><a href="shop.html?cat=bundles"' + (page === 'bundles' ? ' class="on" aria-current="page"' : '') + '>Bundles</a></li><li class="nav-has-panel"><button class="nav-link" data-brand-toggle aria-expanded="false" aria-controls="brand-menu">Brands <svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="brand-menu" id="brand-menu"><a href="shop.html?q=Nature%27s%20Bounty">Nature\'s Bounty</a><a href="shop.html?q=Osteo%20Bi-Flex">Osteo Bi-Flex</a></div></li>';
   var header =
     '<div class="strip iv-utility" aria-label="Store information"><div class="wrap"><span class="notice-message" aria-live="polite">' + msgs[0] + '</span><div class="utility-links"><a href="https://wa.me/' + WA + '" target="_blank" rel="noopener">' + ico('wa', 'ico-sm') + 'WhatsApp 0302-2012526</a><a href="https://wa.me/' + WA + '?text=' + encodeURIComponent('I want to track my order') + '" target="_blank" rel="noopener">' + ico('truck', 'ico-sm') + 'Track order</a><a href="contact.html">' + ico('info', 'ico-sm') + 'Help</a></div></div></div>' +
@@ -157,25 +173,25 @@
     '<form class="search iv-search" action="shop.html" role="search"><label for="q" class="sr">Search products</label>' + ico('search') + '<input id="q" name="q" type="search" placeholder="Search 110+ Nature\'s Bounty products" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-suggestions"><button type="submit" aria-label="Search">' + ico('search', 'ico-sm') + '</button><div class="search-suggestions" id="search-suggestions" role="listbox" hidden></div></form>' +
     '<div class="hdr-actions">' +
     '<a class="hact hide-m" href="https://wa.me/' + WA + '" target="_blank" rel="noopener"><span class="hact-ic">' + ico('wa') + '</span><span class="hact-tx"><span>WhatsApp</span><small>0302-2012526</small></span></a>' +
-    '<a class="hact hide-m" href="tel:+923332750875"><span class="hact-ic">' + ico('phone') + '</span><span class="hact-tx"><span>Call us</span><small>0333-2750875</small></span></a>' +
+    '<a class="hact hide-m" href="tel:+923022012526"><span class="hact-ic">' + ico('phone') + '</span><span class="hact-tx"><span>Call us</span><small>0302-2012526</small></span></a>' +
     '<button class="hact cart-action" data-open-cart><span class="hact-ic">' + ico('cart') + '<span class="badge" data-count hidden>0</span></span><span class="hact-tx"><span>Cart</span><small data-cart-subtotal>Rs 0</small></span></button>' +
     '</div></div>' +
-    '<nav class="nav" aria-label="Main"><div class="wrap nav-inner"><ul>' + navLinks + '</ul><p class="nav-trust"><img src="assets/img/icons3d/trust-official.webp" alt="" width="28" height="28">Nature\'s Bounty Sole Distributor in Pakistan</p></div><div class="mega-panel" id="need-mega" aria-label="Shop by Need"><div class="wrap mega-grid"><section class="mega-main"><p class="mega-kicker">Shop by need</p><div class="mega-cats">' + HEADER_CATS.map(function (c) { return catLink(c, 'mega-cat'); }).join('') + '</div><div class="mega-foot"><a href="shop.html">All products ' + ico('arrow', 'ico-sm') + '</a><a href="shop.html?cat=bundles">Bundles</a><a href="shop.html?cat=special-discounts">Offers · up to 70%</a></div></section><a class="mega-feature" href="shop.html?cat=hair-care"><img src="assets/img/live/life-hair-skin-nails.webp" alt="" loading="lazy" width="1264" height="1920"><span><small>Featured</small><b>Hair, Skin &amp; Nails</b><em>Shop now ' + ico('arrow', 'ico-sm') + '</em></span></a></div></div></nav></header>' +
-    '<div class="menu-scrim" data-close-menu></div><aside class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-labelledby="mobile-menu-title" tabindex="-1" inert><div class="mobile-menu-head"><b id="mobile-menu-title">Browse Imported Vitamins</b><button data-close-menu aria-label="Close menu">' + ico('x', 'ico-sm') + '<span>Close</span></button></div><div class="mobile-menu-body"><p class="mobile-menu-label">Shop by need</p><div class="mobile-cats">' + HEADER_CATS.map(function (c) { return catLink(c, 'mobile-cat'); }).join('') + '</div><nav class="mobile-links" aria-label="Mobile main"><a href="index.html">Home</a><a href="shop.html">All Products</a><a href="shop.html?cat=special-discounts">Offers <small>Up to 70%</small></a><a href="shop.html?cat=bundles">Bundles</a><a href="shop.html?q=Nature%27s%20Bounty">Nature\'s Bounty</a><a href="shop.html?q=Osteo%20Bi-Flex">Osteo Bi-Flex</a><a href="https://importedvitamins.com/blogs/">Wellness Blog</a><a href="contact.html">Contact</a></nav><div class="mobile-contact"><a href="https://wa.me/' + WA + '" target="_blank" rel="noopener">' + ico('wa', 'ico-sm') + 'Order on WhatsApp</a><a href="tel:+923332750875">' + ico('phone', 'ico-sm') + 'Call 0333-2750875</a><a href="https://wa.me/' + WA + '?text=' + encodeURIComponent('I want to track my order') + '" target="_blank" rel="noopener">' + ico('truck', 'ico-sm') + 'Track order</a></div><p class="mobile-official"><img src="assets/img/icons3d/trust-official.webp" alt="" width="36" height="36">Official Nature\'s Bounty distributor</p></div></aside>';
+    '<nav class="nav" aria-label="Main"><div class="wrap nav-inner"><ul>' + navLinks + '</ul><p class="nav-trust"><img src="assets/img/icons3d/trust-official.webp" alt="" width="28" height="28">Nature\'s Bounty Sole Distributor in Pakistan</p></div><div class="mega-panel" id="need-mega" aria-label="Shop by Need"><div class="wrap mega-grid"><section class="mega-main"><p class="mega-kicker">Shop by need</p><div class="mega-cats">' + HEADER_CATS.map(function (c) { return catLink(c, 'mega-cat'); }).join('') + '</div><div class="mega-foot"><a href="shop.html">All products ' + ico('arrow', 'ico-sm') + '</a><a href="shop.html?cat=bundles">Bundles</a><a href="shop.html?cat=special-discounts">Offers · up to 70%</a></div></section><a class="mega-feature" href="shop.html?cat=hair-care"><img src="assets/img/live/life-hair-skin-nails.webp" alt="Nature&#39;s Bounty Hair, Skin and Nails" loading="lazy" width="1264" height="1920"><span><small>Featured</small><b>Hair, Skin &amp; Nails</b><em>Shop now ' + ico('arrow', 'ico-sm') + '</em></span></a></div></div></nav></header>' +
+    '<div class="menu-scrim" data-close-menu></div><aside class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-labelledby="mobile-menu-title" tabindex="-1" inert><div class="mobile-menu-head"><b id="mobile-menu-title">Browse Imported Vitamins</b><button data-close-menu aria-label="Close menu">' + ico('x', 'ico-sm') + '<span>Close</span></button></div><div class="mobile-menu-body"><p class="mobile-menu-label">Shop by need</p><div class="mobile-cats">' + HEADER_CATS.map(function (c) { return catLink(c, 'mobile-cat'); }).join('') + '</div><nav class="mobile-links" aria-label="Mobile main"><a href="index.html">Home</a><a href="shop.html">All Products</a><a href="shop.html?cat=special-discounts">Offers <small>Up to 70%</small></a><a href="shop.html?cat=bundles">Bundles</a><a href="shop.html?q=Nature%27s%20Bounty">Nature\'s Bounty</a><a href="shop.html?q=Osteo%20Bi-Flex">Osteo Bi-Flex</a><a href="https://importedvitamins.com/blogs/">Wellness Blog</a><a href="contact.html">Contact</a></nav><div class="mobile-contact"><a href="https://wa.me/' + WA + '" target="_blank" rel="noopener">' + ico('wa', 'ico-sm') + 'Order on WhatsApp</a><a href="tel:+923022012526">' + ico('phone', 'ico-sm') + 'Call 0302-2012526</a><a href="https://wa.me/' + WA + '?text=' + encodeURIComponent('I want to track my order') + '" target="_blank" rel="noopener">' + ico('truck', 'ico-sm') + 'Track order</a></div><p class="mobile-official"><img src="assets/img/icons3d/trust-official.webp" alt="" width="36" height="36">Official Nature\'s Bounty distributor</p></div></aside>';
 
   var footer =
     '<footer class="ftr3">' +
     '<div class="wrap f3-main">' +
-      '<div class="f3-brand"><img src="assets/img/logo-white.png" alt="Imported Vitamins" width="160" height="99">' +
+      '<div class="f3-brand"><img src="assets/img/logo-white.png" alt="Imported Vitamins" width="160" height="99" loading="lazy">' +
         '<p>Nature&#39;s Bounty sole distributor in Pakistan. Original, sealed supplements with Cash on Delivery in every city.</p>' +
         '<div class="f3-social"><a href="https://www.facebook.com/importedvitaminss" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v6h4v-6h3l1-4h-4V8z"/></svg></a>' +
         '<a href="https://www.instagram.com/imported.vitamins/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" class="st"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" class="dot"/></svg></a>' +
         '<a href="https://wa.me/' + WA + '" target="_blank" rel="noopener" aria-label="WhatsApp">' + ico('wa') + '</a></div></div>' +
       '<nav class="f3-col" aria-label="Shop"><h4>Shop</h4><a href="shop.html">All products</a><a href="shop.html?cat=special-discounts">Offers</a><a href="shop.html?cat=bundles">Bundles</a><a href="index.html#cats">Shop by category</a></nav>' +
-      '<nav class="f3-col" aria-label="Help"><h4>Help</h4><a href="https://wa.me/' + WA + '?text=' + encodeURIComponent('I want to track my order') + '" target="_blank" rel="noopener">Track your order</a><a href="#">Shipping policy</a><a href="#">Refund policy</a><a href="#">Privacy policy</a><a href="#">Terms of service</a></nav>' +
+      '<nav class="f3-col" aria-label="Help"><h4>Help</h4><a href="https://wa.me/' + WA + '?text=' + encodeURIComponent('I want to track my order') + '" target="_blank" rel="noopener">Track your order</a><a href="https://importedvitamins.com/shipping-policy/">Shipping policy</a><a href="https://importedvitamins.com/refund-and-exchange-policy/">Refund policy</a><a href="https://importedvitamins.com/privacy-policy-2/">Privacy policy</a><a href="https://importedvitamins.com/terms-of-services/">Terms of service</a></nav>' +
       '<div class="f3-col"><h4>Contact</h4>' +
         '<a href="https://wa.me/923022012526" target="_blank" rel="noopener">' + ico('wa') + '0302-2012526</a>' +
-        '<a href="tel:+923332750875">' + ico('phone') + '0333-2750875</a>' +
+        '<a href="tel:+923022012526">' + ico('phone') + '0302-2012526</a>' +
         '<a href="mailto:info@importedvitamins.com">' + ico('mail') + 'info@importedvitamins.com</a>' +
         '<p>' + ico('pin') + '46-E/3, Block 6, PECHS, Karachi</p></div>' +
     '</div>' +
@@ -285,7 +301,7 @@
     }
     box.innerHTML = lines.map(function (l) {
       var meta = [l.p.strength, l.p.count && l.p.form ? l.p.count + ' ' + l.p.form : '', l.p.vlabel].filter(Boolean).join(' · ');
-      return '<div class="cline"><img src="' + (l.p.img[0] || '') + '" alt="">' +
+      return '<div class="cline"><img src="' + (l.p.img[0] || '') + '" alt="' + esc(l.p.brand + ' ' + (l.p.title || l.p.name)) + '" width="64" height="64">' +
         '<div class="cl-info"><h4>' + esc(l.p.title || l.p.name) + '</h4>' + (meta ? '<small>' + esc(meta) + '</small>' : '') +
         '<div class="cl-row"><div class="cl-qty"><button data-dec="' + l.key + '" aria-label="Decrease">−</button><b>' + (l.q | 0) + '</b><button data-inc="' + l.key + '" aria-label="Increase">+</button></div>' +
         '<button class="cl-rm" data-rm="' + l.key + '" aria-label="Remove ' + esc(l.p.title || l.p.name) + '"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Remove</button></div></div>' +
@@ -366,12 +382,12 @@
       localStorage.setItem('iv_offer_phone', v); f.classList.remove('bad'); msg.textContent = 'Thank you! You\u2019re on the list.'; inp.value = '';
     });
   })();
-  /* ---------- offer popup (Seed-style). Shows once per 7 days, after 8 s or on exit intent; never on checkout pages.
+  /* ---------- offer popup (Seed-style). Shows once per 7 days, after 30 s or when the visitor scrolls past half the page; never on product, cart (drawer open), checkout or thank-you pages.
      ?popup=1 forces it (for previews). Prototype: the number is only kept in localStorage; WordPress will send it to the CRM/WhatsApp list. */
   (function () {
     var KEYP = 'iv_offer_popup_seen';
     var force = /[?&]popup=1/.test(location.search);
-    if (!force && (/checkout|thanks/.test(page) || (Date.now() - (+localStorage.getItem(KEYP) || 0)) < 7 * 864e5)) return;
+    if (!force && (/checkout|thanks|product/.test(page) || (Date.now() - (+localStorage.getItem(KEYP) || 0)) < 7 * 864e5)) return;
     var wrap = document.createElement('div');
     wrap.className = 'offer-pop';
     wrap.innerHTML =
@@ -415,8 +431,12 @@
       wrap.querySelector('.op-body').innerHTML = '<h2 id="op-title">You&#39;re on the list</h2><p class="op-sub">We&#39;ll send new Nature&#39;s Bounty offers to your WhatsApp. Meanwhile, the current discounts are live.</p><a class="op-cta" href="shop.html?cat=special-discounts">Shop offers now</a>';
     });
     if (force) { setTimeout(open, 300); return; }
-    setTimeout(open, 8000);
-    document.addEventListener('mouseout', function (e) { if (!e.relatedTarget && e.clientY < 8) open(); });
+    function maybe() { if (document.body.classList.contains('cart-open') || document.querySelector('.drawer:not([inert])')) return; open(); }
+    setTimeout(maybe, 30000);
+    window.addEventListener('scroll', function onS() {
+      var h = document.documentElement.scrollHeight - innerHeight;
+      if (h > 0 && scrollY / h > 0.5) { window.removeEventListener('scroll', onS); maybe(); }
+    }, { passive: true });
   })();
   renderCart();
 })();

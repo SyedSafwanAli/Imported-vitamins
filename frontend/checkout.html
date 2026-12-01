@@ -7,13 +7,10 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#2f5b23">
 <link rel="icon" href="assets/img/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<script src="assets/js/loader.js"></script><link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<script src="assets/js/loader.js"></script><link rel="preload" href="assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/antonio-700.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/pages.css">
-</head>
+<link rel="stylesheet" href="assets/css/handoff.css"></head>
 <body data-page="checkout">
 <div id="site-header"></div>
 <main class="wrap">
@@ -57,7 +54,7 @@
   function draw(){
     var L=ivCart.lines(),t=ivCart.total();
     document.getElementById('place').innerHTML=ico('check')+'Place order — '+rs(t);
-    document.getElementById('sum-lines').innerHTML=L.length?L.map(function(l){return '<div class="line" style="grid-template-columns:56px 1fr auto"><img src="'+(l.p.img[0]||'')+'" alt="" style="width:56px;height:56px"><div><h4>'+esc(l.p.title||l.p.name)+'</h4><span class="note">'+(l.p.vlabel?esc(l.p.vlabel)+' · ':'')+'Qty '+l.q+'</span></div><b>'+rs(l.p.price*l.q)+'</b></div>'}).join(''):'<p class="note">Your cart is empty. <a href="shop.html" style="color:var(--g7);font-weight:700">Browse products</a></p>';
+    document.getElementById('sum-lines').innerHTML=L.length?L.map(function(l){return '<div class="line" style="grid-template-columns:56px 1fr auto"><img src="'+(l.p.img[0]||'')+'" alt="'+esc(l.p.brand+' '+(l.p.title||l.p.name))+'" style="width:56px;height:56px"><div><h4>'+esc(l.p.title||l.p.name)+'</h4><span class="note">'+(l.p.vlabel?esc(l.p.vlabel)+' · ':'')+'Qty '+l.q+'</span></div><b>'+rs(l.p.price*l.q)+'</b></div>'}).join(''):'<p class="note">Your cart is empty. <a href="shop.html" style="color:var(--g7);font-weight:700">Browse products</a></p>';
     var saved=L.reduce(function(s,l){return s+(l.p.was?(l.p.was-l.p.price)*l.q:0)},0);
     document.getElementById('sum-tot').innerHTML='<div class="tot"><span>Subtotal</span><span>'+rs(t)+'</span></div><div class="tot"><span>Delivery</span><span class="free">Free</span></div>'+(saved?'<div class="tot"><span>You save</span><span class="free">'+rs(saved)+'</span></div>':'')+'<div class="tot big"><span>Total (cash on delivery)</span><span>'+rs(t)+'</span></div>';
   }

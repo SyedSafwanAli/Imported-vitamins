@@ -1,0 +1,68 @@
+/* Fixes from the pre-handoff review (1 Dec 2026). Loaded last on every page. */
+
+/* 16. keyboard focus: always visible on links, buttons and form fields */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible{outline:2.5px solid #3e5424!important;outline-offset:3px!important;border-radius:6px}
+
+/* 16. tap targets: at least 44 x 44 px */
+.hero-dots{gap:0!important}
+.hero-dots button{width:30px!important;height:44px!important;background:none!important;position:relative;border:0;padding:0;cursor:pointer}
+.hero-dots button::after{content:"";position:absolute;left:5px;right:5px;top:21px;height:3px;border-radius:3px;background:rgba(28,28,28,.22)}
+.hero-dots button[aria-current=true]::after{background:#3e5424}
+.op-close{width:44px!important;height:44px!important}
+.sb-chip,.sb-clear,.sb-btn,.sb-sort select,.rv-tools select{min-height:44px}
+.feed-arrows button,.sv-btn,.sv-nav,.rm-x,.fd-x,.rv-x{min-width:44px!important;min-height:44px!important}
+.pd-qty button{width:44px;height:44px}
+.cl-qty button{min-width:36px;min-height:36px}
+
+/* 3. hero: one H1 on the page, the other slide titles are h2.hero-t with the same look */
+.banner-copy :is(h1,.hero-t){font-family:var(--font-display)!important;font-weight:700!important;text-transform:uppercase;letter-spacing:.005em!important;line-height:.95!important;margin:0;font-size:clamp(2.6rem,4.6vw,4.6rem)!important}
+@media(max-width:700px){.banner-copy :is(h1,.hero-t){font-size:clamp(2rem,10vw,2.7rem)!important}}
+
+/* 13 + 10. product card: white card, one template for sale / from-price / offer chip / bundle / out of stock */
+.pcard{background:#fff!important;border:1px solid #e3e7df!important;border-radius:14px!important;padding:10px 10px 14px!important;box-shadow:none!important;transition:box-shadow .2s,border-color .2s}
+.pcard:hover{border-color:#cfd8c4!important;box-shadow:0 8px 24px rgba(28,40,16,.08)!important}
+.pcard-img{background:#fff!important;border-radius:10px!important}
+.pcard-tag{font-weight:800}
+.pcard-meta{color:#5a6356!important}
+.pcard-chip{justify-self:center;margin:0;font-size:11.5px;font-weight:700;color:#b5342a;background:#fdecea;border-radius:999px;padding:3px 9px;line-height:1.4}
+.pcard-from{font-size:12px;font-weight:600;color:#5a6356;margin-right:-2px}
+.pcard-price s{color:#5a6356!important;font-weight:500!important}
+.pcard.is-out .pcard-img img{filter:grayscale(1);opacity:.55}
+.pcard.is-out .pcard-info h3 a,.pcard.is-out .pcard-price b{color:#6f756b!important}
+.pcard-tag.out{background:#5f645b!important}
+.product-grid,.grid,.related-grid{align-items:stretch}
+
+/* 10. contrast: small grey text darker (WCAG AA 4.5:1 on white and on #f2f6ea) */
+:root{--muted:#545d52}
+.trust-item small,.pv-s,.pd-badges small,.pd-trust small,.fd-sub,.f3-col a{color:#545d52}
+
+/* 9. shop by category on phones: 8 smaller tiles, "View all" opens the rest */
+.cat-more{display:none}
+@media(max-width:700px){
+  .category-grid{grid-template-columns:repeat(4,1fr)!important;gap:16px 8px!important}
+  .category-grid img{width:68px!important;height:68px!important}
+  .category-grid b{font-size:11.5px!important;line-height:1.25!important}
+  .category-grid:not(.show-all) a:nth-child(n+9){display:none!important}
+  .cat-more{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin-top:20px;border:1.5px solid #d7ddd2;border-radius:999px;background:#fff;font:600 14px var(--font-ui);color:#3e5424;cursor:pointer}
+}
+
+/* 2. offer popup: a bottom sheet on phones (not full screen), compact on desktop */
+@media(max-width:700px){
+  .offer-pop{align-items:flex-end!important;padding:0!important}
+  .op-box{width:100%!important;max-height:72vh!important;border-radius:22px 22px 0 0!important;padding:8px 6px calc(10px + env(safe-area-inset-bottom))!important}
+  .op-art{display:none!important}
+  .op-body{padding:18px 14px 6px!important}
+  .op-fine{margin-top:12px!important}
+}
+
+/* 14. phones: floating bars sit above the bottom navigation, never under it */
+@media(max-width:860px){
+  .pd-sticky{bottom:calc(var(--bn,64px) + env(safe-area-inset-bottom))!important}
+  .toast{bottom:calc(var(--bn,64px) + 84px + env(safe-area-inset-bottom))!important}
+  .drawer{z-index:130!important}
+  .drawer .drawer-f{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+}
+
+/* 14. the live store's WhatsApp float button: keep it above the bottom navigation (and above the sticky buy bar on product pages) */
+.wa-float{position:fixed;right:16px;bottom:24px;z-index:55}
+@media(max-width:860px){.wa-float{bottom:calc(var(--bn,64px) + 16px + env(safe-area-inset-bottom))}body[data-page=product] .wa-float{bottom:calc(var(--bn,64px) + 88px + env(safe-area-inset-bottom))}}

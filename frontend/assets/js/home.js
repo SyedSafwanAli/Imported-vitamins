@@ -12,13 +12,15 @@
     dots.addEventListener('click', function (event) { var button = event.target.closest('button'); if (button) go([].indexOf.call(dots.children, button), true); });
     track.addEventListener('scroll', function () { clearTimeout(track._scroll); track._scroll = setTimeout(function () { var nearest = 0, distance = Infinity; slides.forEach(function (slide, i) { var d = Math.abs(track.scrollLeft - slide.offsetLeft); if (d < distance) { distance = d; nearest = i; } }); current = nearest; mark(); }, 60); }, { passive: true });
     ['mouseenter', 'focusin', 'touchstart'].forEach(function (event) { carousel.addEventListener(event, function () { paused = true; clearInterval(timer); }, { passive: true }); });
-    carousel.addEventListener('mouseleave', function () { paused = false; play(); }); carousel.addEventListener('focusout', function (event) { if (!carousel.contains(event.relatedTarget)) { paused = false; play(); } }); play();
+    carousel.addEventListener('mouseleave', function () { paused = false; play(); }); carousel.addEventListener('touchend', function () { clearTimeout(carousel._t); carousel._t = setTimeout(function () { paused = false; play(); }, 4000); }, { passive: true }); carousel.addEventListener('focusout', function (event) { if (!carousel.contains(event.relatedTarget)) { paused = false; play(); } }); play();
   }
   var trust = [['trust-official', 'Official distributor', 'Nature’s Bounty in Pakistan'], ['trust-cod', 'Cash on Delivery', 'Pay after receiving your parcel'], ['trust-delivery', 'Free delivery', 'All over Pakistan'], ['trust-whatsapp', 'Easy support', 'By WhatsApp or phone']];
   var trustGrid = document.getElementById('trust-grid'); if (trustGrid) trustGrid.innerHTML = trust.map(function (x) { return '<div class="trust-item"><span class="icon3d"><img src="assets/img/icons3d/' + x[0] + '.webp" width="72" height="72" alt="" loading="lazy"></span><span><b>' + x[1] + '</b><small>' + x[2] + '</small></span></div>'; }).join('');
   // owner's own category illustrations (from the live site), all 18 categories, alphabetical like the live site
   var categoryData = ['beauty-support','bone-joint-health','brain-health','cholesterol-support','digestive-health','energy-support','eye-health','general-wellness','hair-care','heart-health','immune-antioxidant-support','mens-health','mood-stress-support','prenatal-health','sleep-support','urinary-tract-health','weight-management','womens-health'];
   var categoryGrid = document.getElementById('category-grid'); if (categoryGrid) categoryGrid.innerHTML = categoryData.filter(function (c) { return C[c]; }).map(function (c) { return '<a href="shop.html?cat=' + encodeURIComponent(c) + '"><img src="assets/img/cat-icons/' + c + '.webp" width="200" height="200" alt="" loading="lazy"><b>' + esc(C[c]) + '</b></a>'; }).join('');
+  var catMore = document.getElementById('cat-more');
+  if (catMore && categoryGrid) catMore.addEventListener('click', function () { var on = categoryGrid.classList.toggle('show-all'); catMore.setAttribute('aria-expanded', on); catMore.textContent = on ? 'Show fewer categories' : 'View all categories'; });
   var featured = ['nb-biotin-10000mcg-120-softgels','natures-bounty-fish-oil-1200mg-plus-omega-3-60-softgels','nb-d3-5000iu-150-rapid-release-softgels','natures-bounty-advanced-magnesium-glycinate-360-mg-90-capsules'].map(by).filter(Boolean), inStock = P.filter(function (p) { return p.stock; });
   var popular = featured.concat(inStock.filter(function (p) { return featured.indexOf(p) < 0 && !p.bundle; }).slice(0, 4));
   var fresh = inStock.filter(function (p) { return !p.bundle; }).slice(0, 8);
@@ -75,7 +77,8 @@ b.addEventListener('click',function(){if(v.paused){v.play();b.setAttribute('aria
     '</div>';
   }).join('');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reduce && 'IntersectionObserver' in window) {
+  var lite = matchMedia('(max-width: 700px)').matches || (navigator.connection && navigator.connection.saveData);
+  if (!reduce && !lite && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(function () {}); } else v.pause(); }); }, { threshold: .35 });
     track.querySelectorAll('video').forEach(function (v) { io.observe(v); });
   }
@@ -106,7 +109,7 @@ b.addEventListener('click',function(){if(v.paused){v.play();b.setAttribute('aria
     mv.play().catch(function () { mv.muted = true; mv.play().catch(function () {}); }).then(ui); ui();
   }
   function close() { mv.pause(); mv.removeAttribute('src'); mv.load(); modal.hidden = true; document.body.style.overflow = ''; if (last) last.focus();
-    if (!reduce) track.querySelectorAll('video').forEach(function (v) { var r = v.getBoundingClientRect(); if (r.right > 0 && r.left < innerWidth && r.bottom > 0 && r.top < innerHeight) v.play().catch(function () {}); }); }
+    if (!reduce && !lite) track.querySelectorAll('video').forEach(function (v) { var r = v.getBoundingClientRect(); if (r.right > 0 && r.left < innerWidth && r.bottom > 0 && r.top < innerHeight) v.play().catch(function () {}); }); }
   track.addEventListener('click', function (e) {
     var c = e.target.closest('.feed-open, .feed-more'); if (!c) return;
     last = c; mv.muted = false; modal.hidden = false; document.body.style.overflow = 'hidden'; show(+c.dataset.i);

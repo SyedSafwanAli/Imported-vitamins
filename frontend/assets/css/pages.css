@@ -1,5 +1,5 @@
 /* Inner pages — approved homepage system */
-:root{--page-green:#627f3a;--page-deep:#3e5424;--page-mist:#f2f6ea;--page-tile:#f4f5f1;--page-text:#1c1c1c;--page-muted:#6b7466;--page-line:#d7ddd2;--page-sale:#e2483d;--page-radius:18px}
+:root{--page-green:#627f3a;--page-deep:#3e5424;--page-mist:#f2f6ea;--page-tile:#f4f5f1;--page-text:#1c1c1c;--page-muted:#6b7466;--page-line:#d7ddd2;--page-sale:#c8372c;--page-radius:18px}
 body[data-page]{color:var(--page-text);font-family:var(--font-ui)}
 body[data-page] .crumbs{margin:26px 0 20px;color:var(--page-muted);font-size:13px}body[data-page] .crumbs a{color:var(--page-deep)}
 body[data-page] :is(h1,h2,h3){font-family:var(--font-display);font-weight:700;text-transform:uppercase;letter-spacing:.005em}
@@ -113,7 +113,7 @@ body[data-page] .fd-head h2{font-family:var(--font-display)!important;text-trans
 .fd-opt input:checked+.fd-t .fd-tick{display:grid}
 /* discount tiles */
 .fd-disc .fd-t{flex-direction:column;align-items:flex-start;gap:2px;padding:14px 16px 12px}
-.fd-disc .fd-t b{font-family:var(--font-display);font-size:30px;font-weight:700;line-height:1;color:#e2483d}
+.fd-disc .fd-t b{font-family:var(--font-display);font-size:30px;font-weight:700;line-height:1;color:#c8372c}
 .fd-disc .fd-t small{font-size:12.5px;color:#6b7466}
 .fd-disc .fd-n{position:absolute;top:12px;right:12px}
 /* expiry chips */
