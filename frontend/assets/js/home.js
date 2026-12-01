@@ -77,7 +77,8 @@ b.addEventListener('click',function(){if(v.paused){v.play();b.setAttribute('aria
     '</div>';
   }).join('');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var lite = matchMedia('(max-width: 700px)').matches || (navigator.connection && navigator.connection.saveData);
+  // previews play muted while on screen (phones too); only Save-Data users get posters. Sound only after a tap.
+  var lite = !!(navigator.connection && navigator.connection.saveData);
   if (!reduce && !lite && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(function () {}); } else v.pause(); }); }, { threshold: .35 });
     track.querySelectorAll('video').forEach(function (v) { io.observe(v); });
