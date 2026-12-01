@@ -16,7 +16,8 @@
 /* 16. second pass: header, hero, sections, cards, cart and footer targets were 17-39 px tall */
 .mobile-menu-toggle,.logo,.cart-action{min-height:44px}
 .logo{display:inline-flex;align-items:center}
-.iv-search button{width:44px!important;height:44px!important;flex:none}
+.iv-search>button{width:44px!important;height:44px!important;flex:none}
+.search-popular button{width:auto!important;height:auto!important;min-height:36px;padding:6px 12px!important;white-space:nowrap}
 .iv-search input{min-height:44px}
 .banner-shop{min-height:44px;padding-top:0!important;padding-bottom:0!important}
 .hero-arrow{width:44px!important;height:44px!important}
@@ -90,3 +91,7 @@
 /* 14. the live store's WhatsApp float button: keep it above the bottom navigation (and above the sticky buy bar on product pages) */
 .wa-float{position:fixed;right:16px;bottom:24px;z-index:55}
 @media(max-width:860px){.wa-float{bottom:calc(var(--bn,64px) + 16px + env(safe-area-inset-bottom))}body[data-page=product] .wa-float{bottom:calc(var(--bn,64px) + 88px + env(safe-area-inset-bottom))}}
+
+/* search box: the field itself has no inner outline; the whole box shows focus instead (one clean ring) */
+.iv-search input:focus,.iv-search input:focus-visible{outline:none!important;box-shadow:none!important;border-radius:0}
+.iv-search:focus-within{border-color:#3e5424!important;box-shadow:0 0 0 3px rgba(98,127,58,.18),0 5px 20px rgba(62,84,36,.08)!important}
