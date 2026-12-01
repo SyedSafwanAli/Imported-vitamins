@@ -95,3 +95,20 @@
 /* search box: the field itself has no inner outline; the whole box shows focus instead (one clean ring) */
 .iv-search input:focus,.iv-search input:focus-visible{outline:none!important;box-shadow:none!important;border-radius:0}
 .iv-search:focus-within{border-color:#3e5424!important;box-shadow:0 0 0 3px rgba(98,127,58,.18),0 5px 20px rgba(62,84,36,.08)!important}
+
+/* product card: the info area fills the card so prices line up at the bottom of every row */
+.pcard-info{flex:1;align-content:start;grid-template-rows:auto auto auto 1fr}
+.pcard-price{align-self:end;flex-wrap:wrap;row-gap:0}
+.pcard-price s,.pcard-price b,.pcard-from{white-space:nowrap}
+/* phones: narrow cards. Sale price first, the old price after it (wraps to its own line if needed) */
+@media(max-width:700px){
+  .pcard{padding:8px 8px 12px!important}
+  .pcard-info{padding:12px 2px 0!important;gap:5px!important}
+  .pcard-chip{font-size:10.5px;padding:3px 8px}
+  .pcard-price{column-gap:6px}
+  .pcard-price b{order:1;font-size:15px}
+  .pcard-price s{order:2;font-size:12px}
+  .pcard-from{order:0;font-size:11px}
+}
+/* bottom navigation: focus ring sits inside the tab, not over the bar edge */
+.bnav a:focus-visible,.bnav button:focus-visible{outline-offset:-4px!important;border-radius:10px}
